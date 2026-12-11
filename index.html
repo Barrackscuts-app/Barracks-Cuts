@@ -135,6 +135,11 @@
                         <!-- Rendered dynamically -->
                     </div>
 
+                    <!-- Quick Jump Strip for Long-Term Booking Through Dec 2027 -->
+                    <div id="month-jump-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-3 border-b border-zinc-800/80">
+                        <!-- Rendered dynamically -->
+                    </div>
+
                     <!-- Blocked Day Warning -->
                     <div id="day-blocked-banner" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 p-4 text-center my-2">
                         <div class="flex items-center justify-center gap-2 text-red-400 font-semibold text-sm">
@@ -424,29 +429,40 @@
         let syncIntervalId = null;
 
         // 4. Date & Time Helpers
-        function getUpcomingDays(count = 10) {
+        // Calculates days from today through December 31, 2027 so bookings stay open long-term
+        function getDaysThroughDec2027() {
             const days = [];
             const now = new Date();
-            for (let i = 0; i < count; i++) {
-                const d = new Date(now);
-                d.setDate(now.getDate() + i);
-                const yyyy = d.getFullYear();
-                const mm = String(d.getMonth() + 1).padStart(2, '0');
-                const dd = String(d.getDate()).padStart(2, '0');
+            const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const end = new Date(2027, 11, 31); // December 31, 2027
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            let index = 0;
+            for (let cursor = new Date(start); cursor <= end; cursor.setDate(cursor.getDate() + 1)) {
+                const yyyy = cursor.getFullYear();
+                const mm = String(cursor.getMonth() + 1).padStart(2, '0');
+                const dd = String(cursor.getDate()).padStart(2, '0');
                 const dateStr = `${yyyy}-${mm}-${dd}`;
-                const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+                const isWeekend = cursor.getDay() === 0 || cursor.getDay() === 6;
                 days.push({
                     dateStr,
-                    dayName: i === 0 ? 'Today' : dayNames[d.getDay()],
+                    dayName: index === 0 ? 'Today' : dayNames[cursor.getDay()],
                     dayNum: dd,
-                    monthName: monthNames[d.getMonth()],
+                    monthName: monthNames[cursor.getMonth()],
+                    year: yyyy,
                     isWeekend,
-                    fullLabel: `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`
+                    fullLabel: `${dayNames[cursor.getDay()]}, ${monthNames[cursor.getMonth()]} ${cursor.getDate()}, ${yyyy}`
                 });
+                index++;
             }
             return days;
+        }
+
+        // Kept for compatibility where a fixed day count is requested
+        function getUpcomingDays(count = null) {
+            const allDays = getDaysThroughDec2027();
+            return typeof count === 'number' ? allDays.slice(0, count) : allDays;
         }
 
         function formatMilitaryTime(time24) {
@@ -577,15 +593,51 @@
         };
 
         function renderDateScroller() {
-            const days = getUpcomingDays(10);
+            const days = getDaysThroughDec2027();
             if (!selectedDateStr) selectedDateStr = days[0].dateStr;
+
+            // Render quick month jump buttons (e.g., Dec '26, Jan '27 ... Dec '27)
+            const jumpStrip = document.getElementById('month-jump-strip');
+            if (jumpStrip) {
+                const seenMonths = [];
+                const monthBuckets = [];
+                days.forEach(d => {
+                    const key = `${d.year}-${d.monthName}`;
+                    if (!seenMonths.includes(key)) {
+                        seenMonths.push(key);
+                        monthBuckets.push({
+                            key,
+                            label: `${d.monthName} '${String(d.year).slice(-2)}`,
+                            firstDateStr: d.dateStr,
+                            year: d.year,
+                            monthName: d.monthName
+                        });
+                    }
+                });
+                const activeDay = days.find(d => d.dateStr === selectedDateStr);
+                const activeMonthKey = activeDay ? `${activeDay.year}-${activeDay.monthName}` : '';
+
+                jumpStrip.innerHTML = monthBuckets.map(m => {
+                    const isCurrentMonth = m.key === activeMonthKey;
+                    return `
+                        <button type="button" onclick="jumpToMonth('${m.firstDateStr}')"
+                            class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all border ${
+                                isCurrentMonth
+                                    ? 'bg-gold-500/20 border-gold-500 text-gold-400'
+                                    : 'bg-tactical-800/70 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                            }">
+                            ${m.label}
+                        </button>
+                    `;
+                }).join('');
+            }
 
             const scroller = document.getElementById('date-scroller');
             scroller.innerHTML = days.map(day => {
                 const isSelected = day.dateStr === selectedDateStr;
                 const isBlocked = !!blockedDaysMap[day.dateStr];
                 return `
-                    <button type="button" onclick="selectDate('${day.dateStr}')"
+                    <button type="button" data-date="${day.dateStr}" onclick="selectDate('${day.dateStr}')"
                         class="shrink-0 w-16 py-2.5 px-2 rounded-xl border text-center transition-all ${
                             isSelected
                                 ? 'bg-gold-500 border-gold-400 text-tactical-950 font-bold shadow-md'
@@ -603,6 +655,16 @@
             const activeDay = days.find(d => d.dateStr === selectedDateStr);
             document.getElementById('selected-date-label').textContent = activeDay ? activeDay.fullLabel : selectedDateStr;
         }
+
+        window.jumpToMonth = function(firstDateStr) {
+            selectedDateStr = firstDateStr;
+            selectedTimeStr = '';
+            renderDateScroller();
+            renderTimeSlots();
+            const targetBtn = document.querySelector(`#date-scroller [data-date="${firstDateStr}"]`);
+            if (targetBtn) targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            refreshIcons();
+        };
 
         window.selectDate = function(dateStr) {
             selectedDateStr = dateStr;
@@ -757,7 +819,7 @@
         };
 
         function showConfirmationScreen(data) {
-            const days = getUpcomingDays(14);
+            const days = getDaysThroughDec2027();
             const dayObj = days.find(d => d.dateStr === data.date);
             const niceDate = dayObj ? dayObj.fullLabel : data.date;
 
@@ -828,7 +890,7 @@
             document.getElementById('admin-view').classList.remove('hidden');
             document.getElementById('admin-toggle-label').textContent = 'Exit Admin';
 
-            const days = getUpcomingDays(10);
+            const days = getDaysThroughDec2027();
             if (!adminSelectedDateStr) adminSelectedDateStr = days[0].dateStr;
 
             // Populate settings inputs
@@ -944,7 +1006,7 @@
 
         // 9. Admin Availability Blocking
         function renderAdminAvailability() {
-            const days = getUpcomingDays(10);
+            const days = getDaysThroughDec2027();
             if (!adminSelectedDateStr) adminSelectedDateStr = days[0].dateStr;
 
             const scroller = document.getElementById('admin-date-scroller');
