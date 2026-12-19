@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -461,6 +462,72 @@
         let adminPin = '1234';
         let shopSubtitle = 'Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber';
         let adminUnlocked = false;
+
+        // Supabase shared-database configuration & strict slot-lock client
+        const SUPABASE_URL = 'https://iqpfssaqipkmsaolygsd.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TdQcfShSfQXqQ-LeFw70jg_MUlT8-Xv';
+        let supabaseClient = null;
+        let supabaseSyncEnabled = false;
+
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+                supabaseSyncEnabled = true;
+            }
+        } catch (e) {
+            supabaseSyncEnabled = false;
+        }
+
+        function mapDbRowToAppointment(row) {
+            return {
+                id: String(row.id),
+                code: row.code,
+                rankName: row.rank_name,
+                contact: row.contact || '',
+                notes: row.notes || '',
+                cutName: row.cut_name,
+                price: Number(row.price) || 0,
+                date: row.appt_date,
+                time: row.appt_time,
+                status: row.status || 'upcoming'
+            };
+        }
+
+        function persistLocalAppointments() {
+            try {
+                localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList));
+            } catch (e) {
+                // Ignore storage quota issues
+            }
+        }
+
+        async function loadAppointmentsFromSupabase(showErrorBanner = false) {
+            if (!supabaseSyncEnabled || !supabaseClient) return false;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('appointments')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+                if (Array.isArray(data)) {
+                    appointmentsList = data.map(mapDbRowToAppointment);
+                    persistLocalAppointments();
+                    renderClientCalendar();
+                    renderTimeSlots();
+                    updateBookingSummary();
+                    populateAdminDateFilter();
+                    renderAdminQueue();
+                }
+                return true;
+            } catch (err) {
+                if (showErrorBanner) {
+                    showStatusBanner('Could not refresh live queue from Supabase. Showing cached bookings.', 'error');
+                }
+                return false;
+            }
+        }
+
         try {
             const savedAppts = localStorage.getItem('barrackscuts_appts_v1');
             if (savedAppts) {
@@ -592,6 +659,15 @@
             if (!timeStr) return '';
             const clean = timeStr.replace(':', '');
             return `${clean.padStart(4, '0')} hrs`;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function refreshIcons() {
@@ -857,7 +933,7 @@
             }
         }
 
-        function submitAppointment() {
+        async function submitAppointment() {
             const rankNameInput = document.getElementById('soldier-rank-name');
             const contactInput = document.getElementById('soldier-contact');
             const notesInput = document.getElementById('soldier-notes');
@@ -882,7 +958,19 @@
             }
 
             const code = `BC-${Math.floor(1000 + Math.random() * 9000)}`;
-            const appt = {
+            const payload = {
+                code,
+                rank_name: rankName,
+                contact,
+                notes,
+                cut_name: selectedCutObj.name,
+                price: selectedCutObj.price,
+                appt_date: selectedDateStr,
+                appt_time: selectedTimeStr,
+                status: 'upcoming'
+            };
+
+            let appt = {
                 id: String(Date.now()),
                 code,
                 rankName,
@@ -895,23 +983,47 @@
                 status: 'upcoming'
             };
 
-            appointmentsList.unshift(appt);
-            try {
-                localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList));
-            } catch (e) {
-                // Ignore storage quota issues
+            if (supabaseSyncEnabled && supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('appointments')
+                        .insert([payload])
+                        .select()
+                        .single();
+
+                    if (error) {
+                        // PostgreSQL unique_violation (23505) means another soldier won the slot
+                        if (error.code === '23505' || /duplicate key|unique constraint/i.test(error.message || '')) {
+                            await loadAppointmentsFromSupabase(false);
+                            showStatusBanner('That slot was just taken by someone else. Pick another open time.', 'error');
+                            return;
+                        }
+                        throw error;
+                    }
+
+                    if (data) {
+                        appt = mapDbRowToAppointment(data);
+                    }
+                    await loadAppointmentsFromSupabase(false);
+                } catch (err) {
+                    showStatusBanner('Could not lock slot in the shared database. Please try again.', 'error');
+                    return;
+                }
+            } else {
+                appointmentsList.unshift(appt);
+                persistLocalAppointments();
             }
 
             document.getElementById('booking-section').classList.add('hidden');
             document.getElementById('confirmation-section').classList.remove('hidden');
-            document.getElementById('ticket-code').textContent = code;
+            document.getElementById('ticket-code').textContent = appt.code;
             document.getElementById('ticket-details').innerHTML = `
-                <div><strong class="text-white">Soldier:</strong> ${rankName}${contact ? ` (${contact})` : ''}</div>
-                <div><strong class="text-white">Service:</strong> ${appt.cutName} — $${appt.price}</div>
-                <div><strong class="text-white">When:</strong> ${appt.date} at ${formatMilitaryTime(appt.time)}</div>
-                ${notes ? `<div><strong class="text-white">Notes:</strong> ${notes}</div>` : ''}
+                <div><strong class="text-white">Soldier:</strong> ${escapeHtml(appt.rankName)}${appt.contact ? ` (${escapeHtml(appt.contact)})` : ''}</div>
+                <div><strong class="text-white">Service:</strong> ${escapeHtml(appt.cutName)} — $${Number(appt.price) || 0}</div>
+                <div><strong class="text-white">When:</strong> ${escapeHtml(appt.date)} at ${formatMilitaryTime(appt.time)}</div>
+                ${appt.notes ? `<div><strong class="text-white">Notes:</strong> ${escapeHtml(appt.notes)}</div>` : ''}
             `;
-            showStatusBanner('Appointment locked in!', 'success');
+            showStatusBanner('Appointment locked in on the shared schedule!', 'success');
             refreshIcons();
         }
 
@@ -1004,35 +1116,55 @@
         function populateAdminDateFilter() {
             const select = document.getElementById('admin-queue-date-filter');
             if (!select) return;
-            const prevVal = select.value || 'ALL';
-            const activeDates = Array.from(
-                new Set(appointmentsList.filter(a => a.status !== 'cancelled').map(a => a.date))
+            const prevValue = select.value || 'ALL';
+            const dates = Array.from(
+                new Set(
+                    appointmentsList
+                        .filter(a => a.status !== 'cancelled' && a.date)
+                        .map(a => a.date)
+                )
             ).sort();
 
-            select.innerHTML = `<option value="ALL">All Dates</option>` + activeDates.map(d =>
-                `<option value="${d}">${d}</option>`
-            ).join('');
+            select.innerHTML = '<option value="ALL">All Dates</option>' +
+                dates.map(d => `<option value="${d}">${d}</option>`).join('');
 
-            if (prevVal === 'ALL' || activeDates.includes(prevVal)) {
-                select.value = prevVal;
+            if (prevValue === 'ALL' || dates.includes(prevValue)) {
+                select.value = prevValue;
             } else {
                 select.value = 'ALL';
             }
         }
 
-        function refreshAdminQueue() {
+        async function refreshAdminQueue() {
+            if (supabaseSyncEnabled && supabaseClient) {
+                const ok = await loadAppointmentsFromSupabase(true);
+                if (ok) {
+                    showStatusBanner('Queue synced with Supabase.', 'info');
+                }
+                return;
+            }
             populateAdminDateFilter();
             renderAdminQueue();
             showStatusBanner('Queue refreshed.', 'info');
         }
 
-        function completeAppointment(id) {
-            appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'completed' } : a);
-            try {
-                localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList));
-            } catch (e) {
-                // Ignore storage errors
+        async function completeAppointment(id) {
+            if (supabaseSyncEnabled && supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('appointments')
+                        .update({ status: 'completed' })
+                        .eq('id', id);
+                    if (error) throw error;
+                    await loadAppointmentsFromSupabase(false);
+                    return;
+                } catch (err) {
+                    showStatusBanner('Failed to mark completed in Supabase.', 'error');
+                    return;
+                }
             }
+            appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'completed' } : a);
+            persistLocalAppointments();
             populateAdminDateFilter();
             renderAdminQueue();
             updateBookingSummary();
@@ -1076,14 +1208,14 @@
                     <div class="rounded-xl bg-tactical-900 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-semibold text-sm text-white">${appt.rankName}</span>
-                                <span class="px-2 py-0.5 rounded bg-tactical-800 border border-zinc-700 font-mono text-[10px] text-gold-400">${appt.code}</span>
-                                <span class="text-xs font-semibold text-gold-400">$${appt.price}</span>
+                                <span class="font-semibold text-sm text-white">${escapeHtml(appt.rankName)}</span>
+                                <span class="px-2 py-0.5 rounded bg-tactical-800 border border-zinc-700 font-mono text-[10px] text-gold-400">${escapeHtml(appt.code)}</span>
+                                <span class="text-xs font-semibold text-gold-400">$${Number(appt.price) || 0}</span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${isDone ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${isDone ? 'Completed' : 'Upcoming'}</span>
                             </div>
-                            <div class="text-xs text-zinc-300">${appt.cutName} • ${appt.date} at ${formatMilitaryTime(appt.time)}</div>
-                            ${appt.contact ? `<div class="text-[11px] text-zinc-400">Info: ${appt.contact}</div>` : ''}
-                            ${appt.notes ? `<div class="text-[11px] text-zinc-400">Notes: ${appt.notes}</div>` : ''}
+                            <div class="text-xs text-zinc-300">${escapeHtml(appt.cutName)} • ${escapeHtml(appt.date)} at ${formatMilitaryTime(appt.time)}</div>
+                            ${appt.contact ? `<div class="text-[11px] text-zinc-400">Info: ${escapeHtml(appt.contact)}</div>` : ''}
+                            ${appt.notes ? `<div class="text-[11px] text-zinc-400">Notes: ${escapeHtml(appt.notes)}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-2 self-start sm:self-center">
                             ${!isDone ? `
@@ -1311,21 +1443,29 @@
                 } catch (e) {
                     // Ignore storage errors
                 }
-                showStatusBanner('Shop info and Barber PIN saved!', 'success');
-            } else if (nextPin) {
-                showStatusBanner('PIN must be 4 to 6 digits.', 'error');
-            } else {
-                showStatusBanner('Shop info saved!', 'success');
             }
+
+            showStatusBanner('Saved shop info and PIN settings.', 'success');
         }
 
-        function cancelAppointment(id) {
-            appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'cancelled' } : a);
-            try {
-                localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList));
-            } catch (e) {
-                // Ignore storage errors
+        async function cancelAppointment(id) {
+            if (supabaseSyncEnabled && supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('appointments')
+                        .update({ status: 'cancelled' })
+                        .eq('id', id);
+                    if (error) throw error;
+                    await loadAppointmentsFromSupabase(false);
+                    showStatusBanner('Appointment cancelled and slot reopened.', 'info');
+                    return;
+                } catch (err) {
+                    showStatusBanner('Failed to cancel appointment in Supabase.', 'error');
+                    return;
+                }
             }
+            appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'cancelled' } : a);
+            persistLocalAppointments();
             populateAdminDateFilter();
             renderAdminQueue();
             renderClientCalendar();
@@ -1394,6 +1534,9 @@
                 renderTimeSlots();
                 updateBookingSummary();
                 refreshIcons();
+                if (supabaseSyncEnabled && supabaseClient) {
+                    loadAppointmentsFromSupabase(false);
+                }
             } catch (err) {
                 console.error('Initialization error:', err);
             }
