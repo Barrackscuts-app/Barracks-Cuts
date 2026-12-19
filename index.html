@@ -44,6 +44,7 @@
     </script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen selection:bg-gold-500 selection:text-zinc-950">
+    <!-- Top Header -->
     <header class="border-b border-zinc-800/90 bg-tactical-900/95 sticky top-0 z-30 backdrop-blur">
         <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -73,10 +74,13 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-6 pb-20 space-y-6">
+        <!-- Status Banner -->
         <div id="status-banner" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
 
+        <!-- Customer Booking Workspace -->
         <div id="customer-workspace" class="max-w-4xl mx-auto space-y-5">
-            <div class="rounded-2xl bg-tactical-900 border border-zinc-800 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <!-- Shop Location & Payment Bar + One-Tap Copy -->
+            <div class="rounded-2xl bg-tactical-900 border border-zinc-800 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                 <div class="flex items-center gap-3">
                     <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0"></i>
                     <div>
@@ -84,11 +88,22 @@
                         <div id="shop-location-bar-text" class="text-sm font-bold text-white">Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber</div>
                     </div>
                 </div>
-                <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-tactical-800 border border-zinc-700 text-xs font-medium text-zinc-300">
-                    Walk-ins subject to open chair
-                </span>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button
+                        type="button"
+                        onclick="copyPaymentHandle(this)"
+                        class="px-3 py-1 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-gold-300 text-xs font-semibold flex items-center gap-1.5 transition-all"
+                    >
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy CashApp</span>
+                    </button>
+                    <span class="px-3 py-1 rounded-lg bg-tactical-800 border border-zinc-700 text-xs font-medium text-zinc-300">
+                        Walk-ins subject to open chair
+                    </span>
+                </div>
             </div>
 
+            <!-- Booking Form Card -->
             <section id="booking-section" class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 sm:p-6 space-y-6 shadow-xl">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
@@ -99,6 +114,7 @@
                 </div>
                 <div id="cut-services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
+                <!-- Step 2: Pick Day & Time -->
                 <div class="pt-2 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
@@ -141,10 +157,19 @@
                     <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
                 </div>
 
+                <!-- Step 3: Soldier Info (Phone Only + Optional Autofill) -->
                 <div class="space-y-3 pt-2 border-t border-zinc-800">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-md bg-gold-500 text-zinc-950 font-display text-xs font-bold flex items-center justify-center">3</span>
-                        <h2 class="font-display text-base uppercase tracking-wider font-bold text-white">Your Details</h2>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-md bg-gold-500 text-zinc-950 font-display text-xs font-bold flex items-center justify-center">3</span>
+                            <h2 class="font-display text-base uppercase tracking-wider font-bold text-white">Your Details</h2>
+                        </div>
+                        <div id="saved-soldier-controls" class="hidden items-center gap-2 text-[11px]">
+                            <span id="saved-soldier-badge" class="text-emerald-400 font-medium">Saved on this device</span>
+                            <button type="button" onclick="clearSavedSoldierProfile()" class="text-zinc-400 hover:text-rose-300 underline">
+                                Clear
+                            </button>
+                        </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -152,8 +177,8 @@
                             <input id="soldier-rank-name" type="text" placeholder="e.g., SPC Miller" class="w-full rounded-xl bg-tactical-800 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400">
                         </div>
                         <div>
-                            <label for="soldier-contact" class="block text-xs font-medium text-zinc-300 mb-1">Phone / Room / Unit</label>
-                            <input id="soldier-contact" type="text" placeholder="e.g., A Co / Rm 204" class="w-full rounded-xl bg-tactical-800 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400">
+                            <label for="soldier-contact" class="block text-xs font-medium text-zinc-300 mb-1">Phone Number *</label>
+                            <input id="soldier-contact" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="(555) 234-5678" class="w-full rounded-xl bg-tactical-800 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400">
                         </div>
                     </div>
                     <div>
@@ -162,6 +187,7 @@
                     </div>
                 </div>
 
+                <!-- Summary Bar -->
                 <div id="booking-summary-bar" class="rounded-xl bg-tactical-800/80 border border-zinc-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="space-y-0.5">
                         <div class="flex items-center gap-2">
@@ -176,6 +202,7 @@
                     </div>
                 </div>
 
+                <!-- Submit -->
                 <button
                     type="button"
                     onclick="submitAppointment()"
@@ -186,6 +213,34 @@
                 </button>
             </section>
 
+            <!-- Quick Cancel by Ticket Code -->
+            <section class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="space-y-0.5">
+                    <h3 class="font-display text-xs uppercase tracking-wider font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>Need to Release a Chair?</span>
+                    </h3>
+                    <p class="text-xs text-zinc-400">Enter your ticket code (e.g., <span class="font-mono text-zinc-200">BC-1234</span>) to cancel and reopen the slot.</p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <input
+                        id="cancel-ticket-input"
+                        type="text"
+                        maxlength="10"
+                        placeholder="BC-1234"
+                        class="flex-1 sm:w-32 rounded-xl bg-tactical-800 border border-zinc-700 px-3 py-2 text-xs font-mono uppercase text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400"
+                    >
+                    <button
+                        type="button"
+                        onclick="cancelBookingByTicketCode()"
+                        class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold shrink-0 transition-all"
+                    >
+                        Cancel Slot
+                    </button>
+                </div>
+            </section>
+
+            <!-- Confirmation Ticket -->
             <section id="confirmation-section" class="hidden rounded-2xl bg-tactical-900 border border-emerald-500/40 p-5 sm:p-6 space-y-4 shadow-xl">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
@@ -200,15 +255,26 @@
                     <span id="ticket-code" class="px-2.5 py-1 rounded-lg bg-tactical-800 border border-zinc-700 font-mono text-xs text-gold-400"></span>
                 </div>
                 <div id="ticket-details" class="rounded-xl bg-tactical-800/70 border border-zinc-800 p-4 text-xs space-y-2 text-zinc-300"></div>
-                <button
-                    type="button"
-                    onclick="resetBookingView()"
-                    class="w-full py-2.5 px-4 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-zinc-700 text-xs font-semibold text-zinc-200 transition-all"
-                >
-                    Book Another Cut
-                </button>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button
+                        type="button"
+                        onclick="copyPaymentHandle(this)"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-gold-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+                    >
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy CashApp Handle</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="resetBookingView()"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-zinc-700 text-xs font-semibold text-zinc-200 transition-all"
+                    >
+                        Book Another Cut
+                    </button>
+                </div>
             </section>
 
+            <!-- Install App Card -->
             <section id="install-app-card" class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-400 shrink-0">
@@ -231,6 +297,7 @@
             </section>
         </div>
 
+        <!-- Install Guide Modal -->
         <div id="install-guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-md rounded-2xl bg-tactical-900 border border-zinc-800 p-6 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between">
@@ -262,6 +329,7 @@
             </div>
         </div>
 
+        <!-- Barber Access PIN Modal -->
         <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-md rounded-2xl bg-tactical-900 border border-zinc-800 p-6 space-y-5 shadow-2xl">
                 <div class="flex items-center justify-between">
@@ -295,6 +363,7 @@
             </div>
         </div>
 
+        <!-- Barber Admin Workspace -->
         <section id="admin-workspace" class="hidden max-w-5xl mx-auto space-y-6">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
@@ -412,6 +481,7 @@
     </main>
 
     <script>
+        // Core services & schedule windows
         const cutServices = [
             { id: 'skin-fade', name: 'Skin Fade', price: 10, duration: 30, desc: 'Zero gap razor/foil fade & razor lineup' },
             { id: 'fade-beard', name: 'Fade + Beard Trim', price: 15, duration: 30, desc: 'Full fade plus beard sculpt & hot towel' },
@@ -428,6 +498,7 @@
         let shopSubtitle = 'Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber';
         let adminUnlocked = false;
 
+        // Supabase client initialization
         const SUPABASE_URL = 'https://iqpfssaqipkmsaolygsd.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TdQcfShSfQXqQ-LeFw70jg_MUlT8-Xv';
         let supabaseClient = null;
@@ -463,6 +534,122 @@
             } catch (e) {}
         }
 
+        function extractCashAppHandle() {
+            const match = shopSubtitle.match(/\$[A-Za-z0-9_]+/);
+            return match ? match[0] : '$BarracksBarber';
+        }
+
+        function copyPaymentHandle(btnEl) {
+            const handle = extractCashAppHandle();
+            const done = () => {
+                showStatusBanner(`Copied ${handle} to clipboard.`, 'success');
+                if (btnEl) {
+                    const span = btnEl.querySelector('span');
+                    const prevText = span ? span.textContent : '';
+                    if (span) span.textContent = 'Copied!';
+                    setTimeout(() => {
+                        if (span) span.textContent = prevText || 'Copy CashApp';
+                    }, 1800);
+                }
+            };
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(handle).then(done).catch(() => {
+                    fallbackCopyText(handle, done);
+                });
+            } else {
+                fallbackCopyText(handle, done);
+            }
+        }
+
+        function fallbackCopyText(text, onDone) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (typeof onDone === 'function') onDone();
+            } catch (e) {
+                showStatusBanner(`CashApp handle: ${text}`, 'info');
+            }
+        }
+
+        function formatPhoneNumber(value) {
+            const digits = String(value || '').replace(/\D/g, '').slice(0, 10);
+            if (!digits.length) return '';
+            if (digits.length <= 3) return `(${digits}`;
+            if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+            return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+        }
+
+        function attachPhoneInputFormatter() {
+            const contactInput = document.getElementById('soldier-contact');
+            if (!contactInput || contactInput.dataset.phoneFormatted === 'true') return;
+            contactInput.dataset.phoneFormatted = 'true';
+            contactInput.addEventListener('input', () => {
+                contactInput.value = formatPhoneNumber(contactInput.value);
+            });
+        }
+
+        // Local repeat-soldier autofill helpers
+        function saveSoldierProfile(rankName, contact) {
+            try {
+                localStorage.setItem('barrackscuts_soldier_profile_v1', JSON.stringify({
+                    rankName: rankName || '',
+                    contact: formatPhoneNumber(contact) || contact || ''
+                }));
+                renderSavedSoldierControls();
+            } catch (e) {}
+        }
+
+        function loadSoldierProfile() {
+            try {
+                const raw = localStorage.getItem('barrackscuts_soldier_profile_v1');
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || (!parsed.rankName && !parsed.contact)) return;
+                const rankInput = document.getElementById('soldier-rank-name');
+                const contactInput = document.getElementById('soldier-contact');
+                if (rankInput && !rankInput.value && parsed.rankName) rankInput.value = parsed.rankName;
+                if (contactInput && !contactInput.value && parsed.contact) contactInput.value = formatPhoneNumber(parsed.contact) || parsed.contact;
+                renderSavedSoldierControls();
+            } catch (e) {}
+        }
+
+        function clearSavedSoldierProfile() {
+            try {
+                localStorage.removeItem('barrackscuts_soldier_profile_v1');
+            } catch (e) {}
+            const rankInput = document.getElementById('soldier-rank-name');
+            const contactInput = document.getElementById('soldier-contact');
+            if (rankInput) rankInput.value = '';
+            if (contactInput) contactInput.value = '';
+            renderSavedSoldierControls();
+            showStatusBanner('Cleared saved details on this device.', 'info');
+        }
+
+        function renderSavedSoldierControls() {
+            const wrap = document.getElementById('saved-soldier-controls');
+            if (!wrap) return;
+            try {
+                const raw = localStorage.getItem('barrackscuts_soldier_profile_v1');
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && (parsed.rankName || parsed.contact)) {
+                    wrap.classList.remove('hidden');
+                    wrap.classList.add('flex');
+                } else {
+                    wrap.classList.add('hidden');
+                    wrap.classList.remove('flex');
+                }
+            } catch (e) {}
+        }
+
+        // Sync appointments from Supabase and clear stale selections
         async function loadAppointmentsFromSupabase(showErrorBanner = false) {
             if (!supabaseSyncEnabled || !supabaseClient) return false;
             try {
@@ -501,6 +688,7 @@
             }
         }
 
+        // Hydrate cached local state
         try {
             const savedAppts = localStorage.getItem('barrackscuts_appts_v1');
             if (savedAppts) {
@@ -911,6 +1099,11 @@
                 if (rankNameInput) rankNameInput.focus();
                 return;
             }
+            if (!contact) {
+                showStatusBanner('Please enter a phone number so we can reach you if the chair opens early.', 'error');
+                if (contactInput) contactInput.focus();
+                return;
+            }
             if (isSlotTaken(selectedDateStr, selectedTimeStr) || isSlotBlockedByBarber(selectedDateStr, selectedTimeStr)) {
                 selectedTimeStr = '';
                 renderTimeSlots();
@@ -978,6 +1171,8 @@
                 persistLocalAppointments();
             }
 
+            saveSoldierProfile(rankName, contact);
+
             document.getElementById('booking-section').classList.add('hidden');
             document.getElementById('confirmation-section').classList.remove('hidden');
             document.getElementById('ticket-code').textContent = appt.code;
@@ -993,18 +1188,39 @@
 
         function resetBookingView() {
             selectedTimeStr = '';
-            const rankNameInput = document.getElementById('soldier-rank-name');
-            const contactInput = document.getElementById('soldier-contact');
             const notesInput = document.getElementById('soldier-notes');
-            if (rankNameInput) rankNameInput.value = '';
-            if (contactInput) contactInput.value = '';
             if (notesInput) notesInput.value = '';
 
             document.getElementById('confirmation-section').classList.add('hidden');
             document.getElementById('booking-section').classList.remove('hidden');
+            loadSoldierProfile();
             renderClientCalendar();
             renderTimeSlots();
             updateBookingSummary();
+        }
+
+        async function cancelBookingByTicketCode() {
+            const input = document.getElementById('cancel-ticket-input');
+            const code = input ? input.value.trim().toUpperCase() : '';
+            if (!code) {
+                showStatusBanner('Enter your ticket code (like BC-1234) to cancel.', 'error');
+                if (input) input.focus();
+                return;
+            }
+
+            if (supabaseSyncEnabled && supabaseClient) {
+                await loadAppointmentsFromSupabase(false);
+            }
+
+            const target = appointmentsList.find(a => String(a.code || '').toUpperCase() === code && a.status !== 'cancelled');
+            if (!target) {
+                showStatusBanner(`No active booking found for ticket ${code}.`, 'error');
+                return;
+            }
+
+            await cancelAppointment(target.id);
+            if (input) input.value = '';
+            showStatusBanner(`Released ticket ${code} (${target.date} at ${formatMilitaryTime(target.time)}).`, 'success');
         }
 
         function openAdminModal() {
@@ -1178,7 +1394,7 @@
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${isDone ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${isDone ? 'Completed' : 'Upcoming'}</span>
                             </div>
                             <div class="text-xs text-zinc-300">${escapeHtml(appt.cutName)} • ${escapeHtml(appt.date)} at ${formatMilitaryTime(appt.time)}</div>
-                            ${appt.contact ? `<div class="text-[11px] text-zinc-400">Info: ${escapeHtml(appt.contact)}</div>` : ''}
+                            ${appt.contact ? `<div class="text-[11px] text-zinc-400">Phone: ${escapeHtml(appt.contact)}</div>` : ''}
                             ${appt.notes ? `<div class="text-[11px] text-zinc-400">Notes: ${escapeHtml(appt.notes)}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-2 self-start sm:self-center">
@@ -1427,6 +1643,7 @@
             updateBookingSummary();
         }
 
+        // PWA Service Worker & Install Prompt
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1470,6 +1687,7 @@
             if (modal) modal.classList.add('hidden');
         }
 
+        // Initial boot + Supabase Realtime subscription
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -1478,6 +1696,8 @@
                     if (card) card.classList.add('hidden');
                 }
                 applyShopSubtitle();
+                attachPhoneInputFormatter();
+                loadSoldierProfile();
                 renderCutServices();
                 renderClientCalendar();
                 renderTimeSlots();
