@@ -1306,7 +1306,8 @@
             const notes = [rawNotes, tipDetails.addonsText ? `Add-ons: ${tipDetails.addonsText}` : ''].filter(Boolean).join(' • ');
 
             if (!selectedDateStr || !selectedTimeStr) return showStatusBanner('Please pick both a date on the calendar and a time slot first.', 'error');
-            const normalizedDate = String(selectedDateStr).trim();
+            const fallbackDate = allDaysCache.length ? allDaysCache[0].dateStr : '';
+            const normalizedDate = String(selectedDateStr || fallbackDate).trim();
             const normalizedTime = String(selectedTimeStr).trim();
             if (!/^\d{4}-\d{2}-\d{2}$/.test(normalizedDate) || !/^\d{2}:\d{2}$/.test(normalizedTime)) {
                 jumpToTodayClient();
@@ -1333,7 +1334,7 @@
                 notes,
                 cut_name: selectedCutObj.name,
                 price: tipDetails.totalTip,
-                appt_date: normalizedDate,
+                appt_date: normalizedDate || null,
                 appt_time: normalizedTime,
                 status: 'upcoming'
             };
