@@ -682,85 +682,25 @@
 
         const SUPABASE_URL = 'https://iqpfssaqipkmsaolygsd.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TdQcfShSfQXqQ-LeFw70jg_MUlT8-Xv';
+        const NTFY_TOPIC = 'barrackscuts-b27-alerts-94x';
         let supabaseClient = null;
         let supabaseSyncEnabled = false;
 
-        try {
-            if (window.supabase && typeof window.supabase.createClient === 'function') {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-                supabaseSyncEnabled = true;
-            }
-        } catch (e) {
-            supabaseSyncEnabled = false;
-        }
-
-        function mapDbRowToAppointment(row) {
-            return {
-                id: String(row.id),
-                code: row.code,
-                rankName: row.rank_name,
-                contact: row.contact || '',
-                notes: row.notes || '',
-                cutName: row.cut_name,
-                price: Number(row.price) || 0,
-                date: row.appt_date,
-                time: row.appt_time,
-                status: row.status || 'upcoming'
-            };
-        }
-
-        function persistLocalAppointments() {
-            try { localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList)); } catch (e) {}
-        }
-
-        function extractCashAppHandle() {
-            const clean = String(cashAppHandle || '').trim();
-            if (clean) return clean;
-            const match = String(shopSubtitle || '').match(/\$[A-Za-z0-9_]+/);
-            return match ? match[0] : '$BarracksBarber';
-        }
-
-        function copyTextValue(text, label, btnEl) {
-            const done = () => {
-                showStatusBanner(`Copied ${label} to clipboard.`, 'success');
-                if (btnEl) {
-                    const span = btnEl.querySelector('span');
-                    const prevText = span ? span.textContent : '';
-                    if (span) span.textContent = 'Copied!';
-                    setTimeout(() => { if (span) span.textContent = prevText || label; }, 1800);
-                }
-            };
-            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
-            } else {
-                fallbackCopyText(text, done);
-            }
-        }
-
-        function copyPaymentHandle(btnEl) { copyTextValue(extractCashAppHandle(), extractCashAppHandle(), btnEl); }
-        function copySignalLink(btnEl) { copyTextValue((signalGroupUrl || 'https://signal.group/').trim(), 'Signal link', btnEl); }
-
-        function fallbackCopyText(text, onDone) {
+        /**
+         * Sends a silent background push alert to the ntfy app for new bookings & cancellations.
+         */
+        function sendBarberNotification(title, message, priority = 'default', tags = 'scissors') {
+            if (!NTFY_TOPIC) return;
             try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                if (typeof onDone === 'function') onDone();
-            } catch (e) {
-                showStatusBanner(`Copy manually: ${text}`, 'info');
-            }
-        }
-
-        function saveSoldierProfile(rankName) {
-            try {
-                localStorage.setItem('barrackscuts_soldier_profile_v1', JSON.stringify({ rankName: rankName || '' }));
-                renderSavedSoldierControls();
+                fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Title': title,
+                        'Priority': priority,
+                        'Tags': tags
+                    },
+                    body: message
+                }).catch(() => {});
             } catch (e) {}
         }
 
@@ -1301,6 +1241,13 @@
 
             saveSoldierProfile(rankName);
 
+            sendBarberNotification(
+                `New Cut: ${appt.rankName} (${appt.code})`,
+                `${appt.cutName} on ${appt.date} at ${formatMilitaryTime(appt.time)}${appt.notes ? ' • ' + appt.notes : ''}`,
+                'default',
+                'scissors'
+            );
+
             document.getElementById('booking-section').classList.add('hidden');
             document.getElementById('confirmation-section').classList.remove('hidden');
             document.getElementById('ticket-code').textContent = appt.code;
@@ -1645,16 +1592,33 @@
         }
 
         async function cancelAppointment(id) {
+            const targetAppt = appointmentsList.find(a => a.id === id);
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
                     const { error } = await supabaseClient.from('appointments').update({ status: 'cancelled' }).eq('id', id);
                     if (error) throw error;
                     await loadAppointmentsFromSupabase(false);
+                    if (targetAppt) {
+                        sendBarberNotification(
+                            `Cancelled: ${targetAppt.rankName} (${targetAppt.code})`,
+                            `${targetAppt.date} at ${formatMilitaryTime(targetAppt.time)} is now OPEN.`,
+                            'high',
+                            'x'
+                        );
+                    }
                     showStatusBanner('Appointment cancelled and slot reopened.', 'info');
                     return;
                 } catch (err) { showStatusBanner('Failed to cancel appointment in Supabase.', 'error'); return; }
             }
             appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'cancelled' } : a);
+            if (targetAppt) {
+                sendBarberNotification(
+                    `Cancelled: ${targetAppt.rankName} (${targetAppt.code})`,
+                    `${targetAppt.date} at ${formatMilitaryTime(targetAppt.time)} is now OPEN.`,
+                    'high',
+                    'x'
+                );
+            }
             persistLocalAppointments(); populateAdminDateFilter(); renderAdminQueue(); renderClientCalendar(); renderTimeSlots(); updateBookingSummary();
         }
 
