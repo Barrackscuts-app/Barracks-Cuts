@@ -1306,9 +1306,11 @@
             const notes = [rawNotes, tipDetails.addonsText ? `Add-ons: ${tipDetails.addonsText}` : ''].filter(Boolean).join(' • ');
 
             if (!selectedDateStr || !selectedTimeStr) return showStatusBanner('Please pick both a date on the calendar and a time slot first.', 'error');
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(selectedDateStr)) {
+            const normalizedDate = String(selectedDateStr).trim();
+            const normalizedTime = String(selectedTimeStr).trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(normalizedDate) || !/^\d{2}:\d{2}$/.test(normalizedTime)) {
                 jumpToTodayClient();
-                return showStatusBanner('Calendar date reset to today. Pick a time slot and try again.', 'error');
+                return showStatusBanner('Calendar date/time reset. Pick an open slot and try again.', 'error');
             }
             if (!rankName) return showStatusBanner('Please enter a nickname or callsign.', 'error');
             if (!rawNotes) {
@@ -1316,7 +1318,7 @@
                 return showStatusBanner('Please write in what you want for your haircut.', 'error');
             }
 
-            if (isSlotInPast(selectedDateStr, selectedTimeStr) || isSlotTaken(selectedDateStr, selectedTimeStr) || isSlotBlockedByBarber(selectedDateStr, selectedTimeStr)) {
+            if (isSlotInPast(normalizedDate, normalizedTime) || isSlotTaken(normalizedDate, normalizedTime) || isSlotBlockedByBarber(normalizedDate, normalizedTime)) {
                 selectedTimeStr = '';
                 renderTimeSlots();
                 updateBookingSummary();
@@ -1331,12 +1333,12 @@
                 notes,
                 cut_name: selectedCutObj.name,
                 price: tipDetails.totalTip,
-                appt_date: selectedDateStr,
-                appt_time: selectedTimeStr,
+                appt_date: normalizedDate,
+                appt_time: normalizedTime,
                 status: 'upcoming'
             };
 
-            let appt = { id: String(Date.now()), code, rankName, contact: '', notes, cutName: selectedCutObj.name, price: tipDetails.totalTip, date: selectedDateStr, time: selectedTimeStr, status: 'upcoming' };
+            let appt = { id: String(Date.now()), code, rankName, contact: '', notes, cutName: selectedCutObj.name, price: tipDetails.totalTip, date: normalizedDate, time: normalizedTime, status: 'upcoming' };
 
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
@@ -1352,9 +1354,10 @@
                     if (data) appt = mapDbRowToAppointment(data);
                     await loadAppointmentsFromSupabase(false);
                 } catch (err) {
+                    const detail = err && (err.message || err.code) ? ` (${err.code ? err.code + ': ' : ''}${err.message || ''})` : '';
                     selectedTimeStr = '';
                     await loadAppointmentsFromSupabase(false);
-                    showStatusBanner('Could not lock slot in the shared database. Please try again.', 'error');
+                    showStatusBanner(`Could not lock slot in the shared database${detail}.`, 'error');
                     return;
                 }
             } else {
