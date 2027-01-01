@@ -149,7 +149,7 @@
                 </div>
             </div>
 
-            <!-- Barber's Work Showcase (Photos + 1 Video) -->
+            <!-- Barber's Work Showcase (3 Photos over 2 Videos) -->
             <section id="gallery-section" class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 sm:p-5 space-y-3 shadow-xl">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -161,31 +161,28 @@
                 <div class="space-y-2.5">
                     <!-- Top Row: 3 Photos -->
                     <div class="grid grid-cols-3 gap-2.5">
-                        <!-- Replace src="..." with your uploaded photo filenames in GitHub (e.g., cut1.jpg, cut2.jpg, cut3.jpg) -->
-                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
-                            <img src="cut1.jpg" alt="Skin Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut1.jpg</span></div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
+                            <img src="cut1.jpg.jpeg" alt="Skin Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Missing <span class="font-mono text-zinc-300">cut1.jpg.jpeg</span></div>
                         </div>
-                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
-                            <img src="cut2.jpg" alt="Taper Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut2.jpg</span></div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
+                            <img src="cut2.jpg.jpeg" alt="Taper Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Missing <span class="font-mono text-zinc-300">cut2.jpg.jpeg</span></div>
                         </div>
-                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
-                            <img src="cut3.jpg" alt="Lineup" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut3.jpg</span></div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
+                            <img src="cut3.jpg.jpeg" alt="Lineup" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Missing <span class="font-mono text-zinc-300">cut3.jpg.jpeg</span></div>
                         </div>
                     </div>
                     <!-- Bottom Row: 2 Videos -->
                     <div class="grid grid-cols-2 gap-2.5">
-                        <!-- Replace src="..." with your uploaded video filename in GitHub (e.g., cut-video.mp4) -->
                         <div class="aspect-video rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
-                            <video src="cut-video.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
-                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut-video.mp4</span></div>
+                            <video src="cut-video.mp4.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Missing <span class="font-mono text-zinc-300">cut-video.mp4.mp4</span></div>
                         </div>
-                        <!-- Second video slot -->
                         <div class="aspect-video rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
-                            <video src="cut-video2.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
-                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut-video2.mp4</span></div>
+                            <video src="cut-video2.mp4.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Missing <span class="font-mono text-zinc-300">cut-video2.mp4.mp4</span></div>
                         </div>
                     </div>
                 </div>
@@ -298,7 +295,7 @@
                             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Appointment Summary</span>
                             <span id="summary-booked-tally" class="text-[10px] font-semibold text-gold-400">• 0 cuts booked</span>
                         </div>
-                        <div id="summary-cut-line" class="text-sm font-semibold text-white">Skin Fade — $10</div>
+                        <div id="summary-cut-line" class="text-sm font-semibold text-white">Skin Fade — Est. Donation: $0</div>
                         <div id="summary-datetime-line" class="text-xs text-zinc-400">Select a date and time slot above</div>
                     </div>
                     <div id="summary-badge" class="self-start sm:self-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 border border-zinc-700">
@@ -425,8 +422,8 @@
                     Follow these quick steps to add Barracks Cuts to your phone's home screen:
                 </p>
                 <div class="rounded-xl bg-tactical-800/70 border border-zinc-800 p-3.5 text-xs text-zinc-200 space-y-2">
-                    <div id="install-step-1"><strong class="text-gold-400">iPhone (Safari):</strong> Tap the <strong>Share</strong> button (square with arrow ↑) at the bottom.</div>
-                    <div id="install-step-2"><strong class="text-gold-400">Step 2:</strong> Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</div>
+                    <div><strong class="text-gold-400">iPhone (Safari):</strong> Tap the <strong>Share</strong> button (square with arrow ↑) at the bottom.</div>
+                    <div><strong class="text-gold-400">Step 2:</strong> Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</div>
                     <div class="pt-1 border-t border-zinc-700/70 text-zinc-400">
                         <strong class="text-zinc-200">Android (Chrome):</strong> Tap the <strong>⋮ menu</strong> at top-right → <strong>Install app</strong>.
                     </div>
@@ -585,8 +582,8 @@
                 <div class="pt-4 border-t border-zinc-800 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div>
-                            <h4 class="font-display text-sm uppercase tracking-wider font-bold text-white">Haircut Menu &amp; Pricing</h4>
-                            <p class="text-[11px] text-zinc-400">Edit names, prices, descriptions, or add/remove cuts. Changes sync to all devices when saved.</p>
+                            <h4 class="font-display text-sm uppercase tracking-wider font-bold text-white">Haircut Menu</h4>
+                            <p class="text-[11px] text-zinc-400">Edit names, descriptions, or add/remove cuts. Changes sync to all devices when saved.</p>
                         </div>
                         <button
                             type="button"
@@ -621,9 +618,9 @@
 
     <script>
         const defaultCutServices = [
-            { id: 'skin-fade', name: 'Skin Fade', price: 10, duration: 30, desc: 'Zero gap razor/foil fade & razor lineup' },
-            { id: 'fade-beard', name: 'Fade + Beard Trim', price: 15, duration: 30, desc: 'Full fade plus beard sculpt & hot towel' },
-            { id: 'regulation', name: 'Regulation / High & Tight', price: 10, duration: 30, desc: 'Clean AR 670-1 / MCO standard cut' }
+            { id: 'skin-fade', name: 'Skin Fade', duration: 30, desc: 'Zero gap razor/foil fade & razor lineup' },
+            { id: 'taper-fade', name: 'Taper Fade', duration: 30, desc: 'Low, mid, or high taper & clean lineup' },
+            { id: 'regulation', name: 'Regulation / High & Tight', duration: 30, desc: 'Clean AR 670-1 standard cut' }
         ];
         let cutServices = defaultCutServices.map(c => ({ ...c }));
         const weekdayTimeSlots = ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00'];
@@ -668,9 +665,7 @@
         }
 
         function persistLocalAppointments() {
-            try {
-                localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList));
-            } catch (e) {}
+            try { localStorage.setItem('barrackscuts_appts_v1', JSON.stringify(appointmentsList)); } catch (e) {}
         }
 
         function extractCashAppHandle() {
@@ -685,9 +680,7 @@
                     const span = btnEl.querySelector('span');
                     const prevText = span ? span.textContent : '';
                     if (span) span.textContent = 'Copied!';
-                    setTimeout(() => {
-                        if (span) span.textContent = prevText || label;
-                    }, 1800);
+                    setTimeout(() => { if (span) span.textContent = prevText || label; }, 1800);
                 }
             };
             if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -697,14 +690,8 @@
             }
         }
 
-        function copyPaymentHandle(btnEl) {
-            copyTextValue(extractCashAppHandle(), extractCashAppHandle(), btnEl);
-        }
-
-        function copySignalLink(btnEl) {
-            const normalizedUrl = (signalGroupUrl || 'https://signal.group/').trim();
-            copyTextValue(normalizedUrl, 'Signal link', btnEl);
-        }
+        function copyPaymentHandle(btnEl) { copyTextValue(extractCashAppHandle(), extractCashAppHandle(), btnEl); }
+        function copySignalLink(btnEl) { copyTextValue((signalGroupUrl || 'https://signal.group/').trim(), 'Signal link', btnEl); }
 
         function fallbackCopyText(text, onDone) {
             try {
@@ -725,9 +712,7 @@
 
         function saveSoldierProfile(rankName) {
             try {
-                localStorage.setItem('barrackscuts_soldier_profile_v1', JSON.stringify({
-                    rankName: rankName || ''
-                }));
+                localStorage.setItem('barrackscuts_soldier_profile_v1', JSON.stringify({ rankName: rankName || '' }));
                 renderSavedSoldierControls();
             } catch (e) {}
         }
@@ -737,17 +722,14 @@
                 const raw = localStorage.getItem('barrackscuts_soldier_profile_v1');
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (!parsed || !parsed.rankName) return;
                 const rankInput = document.getElementById('soldier-rank-name');
-                if (rankInput && !rankInput.value && parsed.rankName) rankInput.value = parsed.rankName;
+                if (rankInput && !rankInput.value && parsed && parsed.rankName) rankInput.value = parsed.rankName;
                 renderSavedSoldierControls();
             } catch (e) {}
         }
 
         function clearSavedSoldierProfile() {
-            try {
-                localStorage.removeItem('barrackscuts_soldier_profile_v1');
-            } catch (e) {}
+            try { localStorage.removeItem('barrackscuts_soldier_profile_v1'); } catch (e) {}
             const rankInput = document.getElementById('soldier-rank-name');
             if (rankInput) rankInput.value = '';
             renderSavedSoldierControls();
@@ -770,13 +752,10 @@
             } catch (e) {}
         }
 
-        // Sync shared Barber PIN, shop subtitle & Signal URL across devices via Supabase
         async function loadSharedSettingsFromSupabase() {
             if (!supabaseSyncEnabled || !supabaseClient) return;
             try {
-                const { data, error } = await supabaseClient
-                    .from('shop_settings')
-                    .select('key, value');
+                const { data, error } = await supabaseClient.from('shop_settings').select('key, value');
                 if (error || !Array.isArray(data)) return;
                 data.forEach(row => {
                     const cleanVal = typeof row.value === 'string' ? row.value.trim() : row.value;
@@ -797,9 +776,7 @@
                             const parsed = JSON.parse(cleanVal);
                             if (Array.isArray(parsed) && parsed.length) {
                                 cutServices = parsed;
-                                if (!cutServices.some(c => c.id === selectedCutObj.id)) {
-                                    selectedCutObj = cutServices[0];
-                                }
+                                if (!cutServices.some(c => c.id === selectedCutObj.id)) selectedCutObj = cutServices[0];
                                 localStorage.setItem('barrackscuts_services_v1', JSON.stringify(cutServices));
                                 renderCutServices();
                                 updateBookingSummary();
@@ -815,11 +792,7 @@
         async function loadAppointmentsFromSupabase(showErrorBanner = false) {
             if (!supabaseSyncEnabled || !supabaseClient) return false;
             try {
-                const { data, error } = await supabaseClient
-                    .from('appointments')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
+                const { data, error } = await supabaseClient.from('appointments').select('*').order('created_at', { ascending: false });
                 if (error) throw error;
                 if (Array.isArray(data)) {
                     appointmentsList = data.map(mapDbRowToAppointment);
@@ -843,29 +816,18 @@
                 }
                 return true;
             } catch (err) {
-                if (showErrorBanner) {
-                    showStatusBanner('Could not refresh live queue from Supabase. Showing cached bookings.', 'error');
-                }
+                if (showErrorBanner) showStatusBanner('Could not refresh live queue from Supabase. Showing cached bookings.', 'error');
                 return false;
             }
         }
 
         try {
             const savedAppts = localStorage.getItem('barrackscuts_appts_v1');
-            if (savedAppts) {
-                const parsed = JSON.parse(savedAppts);
-                if (Array.isArray(parsed)) appointmentsList = parsed;
-            }
+            if (savedAppts) { const parsed = JSON.parse(savedAppts); if (Array.isArray(parsed)) appointmentsList = parsed; }
             const savedBlockedDays = localStorage.getItem('barrackscuts_blocked_days_v1');
-            if (savedBlockedDays) {
-                const parsedDays = JSON.parse(savedBlockedDays);
-                if (Array.isArray(parsedDays)) blockedDaysList = parsedDays;
-            }
+            if (savedBlockedDays) { const parsedDays = JSON.parse(savedBlockedDays); if (Array.isArray(parsedDays)) blockedDaysList = parsedDays; }
             const savedBlockedSlots = localStorage.getItem('barrackscuts_blocked_slots_v1');
-            if (savedBlockedSlots) {
-                const parsedSlots = JSON.parse(savedBlockedSlots);
-                if (parsedSlots && typeof parsedSlots === 'object') blockedSlotsMap = parsedSlots;
-            }
+            if (savedBlockedSlots) { const parsedSlots = JSON.parse(savedBlockedSlots); if (parsedSlots && typeof parsedSlots === 'object') blockedSlotsMap = parsedSlots; }
             const savedPin = localStorage.getItem('barrackscuts_admin_pin_v1');
             if (savedPin) adminPin = savedPin;
             const savedSubtitle = localStorage.getItem('barrackscuts_shop_subtitle_v1');
@@ -873,12 +835,7 @@
             const savedSignal = localStorage.getItem('barrackscuts_signal_url_v1');
             if (savedSignal) signalGroupUrl = savedSignal;
             const savedServices = localStorage.getItem('barrackscuts_services_v1');
-            if (savedServices) {
-                const parsedServices = JSON.parse(savedServices);
-                if (Array.isArray(parsedServices) && parsedServices.length) {
-                    cutServices = parsedServices;
-                }
-            }
+            if (savedServices) { const parsedServices = JSON.parse(savedServices); if (Array.isArray(parsedServices) && parsedServices.length) cutServices = parsedServices; }
         } catch (e) {}
 
         function getDaysThroughDec2027() {
@@ -915,10 +872,8 @@
         let selectedCutObj = cutServices[0];
 
         function applyShopSubtitle() {
-            const cleanSubtitle = String(shopSubtitle || '').trim() || 'Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber';
-            const cleanSignal = String(signalGroupUrl || '').trim() || 'https://signal.group/';
-            shopSubtitle = cleanSubtitle;
-            signalGroupUrl = cleanSignal;
+            shopSubtitle = String(shopSubtitle || '').trim() || 'Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber';
+            signalGroupUrl = String(signalGroupUrl || '').trim() || 'https://signal.group/';
 
             const el = document.getElementById('shop-location-subtitle');
             if (el) el.textContent = shopSubtitle;
@@ -926,10 +881,8 @@
             if (barEl) barEl.textContent = shopSubtitle;
             const adminHdr = document.getElementById('admin-shop-subtitle-header');
             if (adminHdr) adminHdr.textContent = shopSubtitle;
-            const signalLink = document.getElementById('signal-join-link');
-            if (signalLink) signalLink.href = signalGroupUrl;
-            const bannerSignalLinks = document.querySelectorAll('a[href^="https://signal.group"]');
-            bannerSignalLinks.forEach(a => { a.href = signalGroupUrl; });
+            document.querySelectorAll('a[href^="https://signal.group"]').forEach(a => { a.href = signalGroupUrl; });
+
             const adminSubInput = document.getElementById('admin-shop-subtitle');
             if (adminSubInput) adminSubInput.value = shopSubtitle;
             const adminSignalInput = document.getElementById('admin-signal-url');
@@ -958,9 +911,7 @@
             banner.textContent = msg;
             banner.classList.remove('hidden');
             if (statusBannerTimer) clearTimeout(statusBannerTimer);
-            statusBannerTimer = setTimeout(() => {
-                banner.classList.add('hidden');
-            }, 4200);
+            statusBannerTimer = setTimeout(() => banner.classList.add('hidden'), 4200);
         }
 
         function isWeekendDateStr(dateStr) {
@@ -972,9 +923,7 @@
         }
 
         function getSlotsForDate(dateStr) {
-            if (customDailySlotsMap[dateStr] && Array.isArray(customDailySlotsMap[dateStr])) {
-                return customDailySlotsMap[dateStr];
-            }
+            if (customDailySlotsMap[dateStr] && Array.isArray(customDailySlotsMap[dateStr])) return customDailySlotsMap[dateStr];
             return isWeekendDateStr(dateStr) ? weekendTimeSlots : weekdayTimeSlots;
         }
 
@@ -997,25 +946,17 @@
 
         function formatMilitaryTime(timeStr) {
             if (!timeStr) return '';
-            const clean = timeStr.replace(':', '');
-            return `${clean.padStart(4, '0')} hrs`;
+            return `${timeStr.replace(':', '').padStart(4, '0')} hrs`;
         }
 
         function escapeHtml(value) {
             return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function refreshIcons() {
-            try {
-                if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                    window.lucide.createIcons();
-                }
-            } catch (e) {}
+            try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); } catch (e) {}
         }
 
         function renderCutServices() {
@@ -1024,20 +965,12 @@
             grid.innerHTML = cutServices.map(cut => {
                 const active = selectedCutObj && selectedCutObj.id === cut.id;
                 return `
-                    <button
-                        type="button"
-                        onclick="selectCutService('${cut.id}')"
-                        class="text-left rounded-xl p-4 border transition-all ${
-                            active
-                                ? 'bg-gold-500/15 border-gold-400 shadow-sm'
-                                : 'bg-tactical-800/60 border-zinc-800 hover:border-zinc-700'
-                        }"
-                    >
+                    <button type="button" onclick="selectCutService('${cut.id}')" class="text-left rounded-xl p-4 border transition-all ${active ? 'bg-gold-500/15 border-gold-400 shadow-sm' : 'bg-tactical-800/60 border-zinc-800 hover:border-zinc-700'}">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="font-bold text-sm text-white">${cut.name}</span>
+                            <span class="font-bold text-sm text-white">${escapeHtml(cut.name)}</span>
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 border border-gold-400/30">Donation-Based</span>
                         </div>
-                        <p class="text-xs text-zinc-400 leading-snug">${cut.desc}</p>
+                        <p class="text-xs text-zinc-400 leading-snug">${escapeHtml(cut.desc || '')}</p>
                     </button>
                 `;
             }).join('');
@@ -1045,11 +978,7 @@
 
         function selectCutService(cutId) {
             const found = cutServices.find(c => c.id === cutId);
-            if (found) {
-                selectedCutObj = found;
-                renderCutServices();
-                updateBookingSummary();
-            }
+            if (found) { selectedCutObj = found; renderCutServices(); updateBookingSummary(); }
         }
 
         function stepCalendarMonth(delta) {
@@ -1078,8 +1007,7 @@
         function jumpToNextAvailableSlot() {
             for (const day of allDaysCache) {
                 if (isDayBlockedByBarber(day.dateStr)) continue;
-                const slots = getSlotsForDate(day.dateStr);
-                const openSlot = slots.find(s => !isSlotTaken(day.dateStr, s) && !isSlotBlockedByBarber(day.dateStr, s));
+                const openSlot = getSlotsForDate(day.dateStr).find(s => !isSlotTaken(day.dateStr, s) && !isSlotBlockedByBarber(day.dateStr, s));
                 if (openSlot) {
                     activeClientMonth = { year: day.year, monthIndex: day.monthIndex };
                     selectedDateStr = day.dateStr;
@@ -1116,9 +1044,7 @@
             for (let i = 0; i < firstDayOfWeek; i++) html += `<div class="h-10 rounded-lg bg-transparent"></div>`;
 
             for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-                const mm = String(monthIndex + 1).padStart(2, '0');
-                const dd = String(dayNum).padStart(2, '0');
-                const dateStr = `${year}-${mm}-${dd}`;
+                const dateStr = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
                 const isSelectable = validDateSet.has(dateStr) && !isDayBlockedByBarber(dateStr);
                 const isSelected = dateStr === selectedDateStr;
                 const openCount = isSelectable ? countAvailableSlotsForDate(dateStr) : 0;
@@ -1159,40 +1085,24 @@
                 return;
             }
 
-            const slots = getSlotsForDate(selectedDateStr);
-            grid.innerHTML = slots.map(slot => {
+            grid.innerHTML = getSlotsForDate(selectedDateStr).map(slot => {
                 const taken = isSlotTaken(selectedDateStr, slot);
                 const blocked = isSlotBlockedByBarber(selectedDateStr, slot);
                 const disabled = taken || blocked;
                 const active = !disabled && selectedTimeStr === slot;
 
                 let cls = 'py-2.5 px-3 rounded-xl text-xs font-semibold border flex flex-col items-center justify-center transition-all ';
-                if (disabled) {
-                    cls += 'bg-zinc-900/60 border-zinc-800/60 text-zinc-600 cursor-not-allowed line-through';
-                } else if (active) {
-                    cls += 'bg-gold-500 border-gold-300 text-zinc-950 font-bold shadow-sm';
-                } else {
-                    cls += 'bg-tactical-900 border-zinc-700 text-zinc-100 hover:border-gold-400/70 hover:bg-tactical-800';
-                }
+                if (disabled) cls += 'bg-zinc-900/60 border-zinc-800/60 text-zinc-600 cursor-not-allowed line-through';
+                else if (active) cls += 'bg-gold-500 border-gold-300 text-zinc-950 font-bold shadow-sm';
+                else cls += 'bg-tactical-900 border-zinc-700 text-zinc-100 hover:border-gold-400/70 hover:bg-tactical-800';
 
                 const statusText = blocked ? 'Off' : taken ? 'Taken' : active ? 'Selected' : 'Open';
-                return `
-                    <button
-                        type="button"
-                        ${disabled ? 'disabled' : `onclick="selectTimeSlot('${slot}')"`}
-                        class="${cls}"
-                    >
-                        <span>${formatMilitaryTime(slot)}</span>
-                        <span class="text-[10px] uppercase opacity-80">${statusText}</span>
-                    </button>
-                `;
+                return `<button type="button" ${disabled ? 'disabled' : `onclick="selectTimeSlot('${slot}')"`} class="${cls}"><span>${formatMilitaryTime(slot)}</span><span class="text-[10px] uppercase opacity-80">${statusText}</span></button>`;
             }).join('');
         }
 
         function selectTimeSlot(timeStr) {
-            if (!selectedDateStr || isSlotTaken(selectedDateStr, timeStr) || isSlotBlockedByBarber(selectedDateStr, timeStr)) {
-                return;
-            }
+            if (!selectedDateStr || isSlotTaken(selectedDateStr, timeStr) || isSlotBlockedByBarber(selectedDateStr, timeStr)) return;
             selectedTimeStr = timeStr;
             renderTimeSlots();
             updateBookingSummary();
@@ -1206,20 +1116,9 @@
             const baseTip = Math.max(0, Number(tipInput ? tipInput.value : 0) || 0);
             const addons = [];
             let addonTotal = 0;
-            if (mustacheCb && mustacheCb.checked) {
-                addons.push('Mustache (+$3)');
-                addonTotal += 3;
-            }
-            if (eyebrowsCb && eyebrowsCb.checked) {
-                addons.push('Eyebrows (+$5)');
-                addonTotal += 5;
-            }
-            return {
-                baseTip,
-                addonTotal,
-                totalTip: baseTip + addonTotal,
-                addonsText: addons.join(', ')
-            };
+            if (mustacheCb && mustacheCb.checked) { addons.push('Mustache (+$3)'); addonTotal += 3; }
+            if (eyebrowsCb && eyebrowsCb.checked) { addons.push('Eyebrows (+$5)'); addonTotal += 5; }
+            return { baseTip, addonTotal, totalTip: baseTip + addonTotal, addonsText: addons.join(', ') };
         }
 
         function updateBookingSummary() {
@@ -1250,7 +1149,6 @@
             const notesInput = document.getElementById('soldier-notes');
 
             const rankName = rankNameInput ? rankNameInput.value.trim() : '';
-            const contact = '';
             const rawNotes = notesInput ? notesInput.value.trim() : '';
             const tipDetails = getEstimatedTipDetails();
             const notes = [rawNotes, tipDetails.addonsText ? `Add-ons: ${tipDetails.addonsText}` : ''].filter(Boolean).join(' • ');
@@ -1269,7 +1167,7 @@
             const payload = {
                 code,
                 rank_name: rankName,
-                contact,
+                contact: '',
                 notes,
                 cut_name: selectedCutObj.name,
                 price: tipDetails.totalTip,
@@ -1278,18 +1176,7 @@
                 status: 'upcoming'
             };
 
-            let appt = {
-                id: String(Date.now()),
-                code,
-                rankName,
-                contact,
-                notes,
-                cutName: selectedCutObj.name,
-                price: tipDetails.totalTip,
-                date: selectedDateStr,
-                time: selectedTimeStr,
-                status: 'upcoming'
-            };
+            let appt = { id: String(Date.now()), code, rankName, contact: '', notes, cutName: selectedCutObj.name, price: tipDetails.totalTip, date: selectedDateStr, time: selectedTimeStr, status: 'upcoming' };
 
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
@@ -1302,9 +1189,7 @@
                         }
                         throw error;
                     }
-                    if (data) {
-                        appt = mapDbRowToAppointment(data);
-                    }
+                    if (data) appt = mapDbRowToAppointment(data);
                     await loadAppointmentsFromSupabase(false);
                 } catch (err) {
                     selectedTimeStr = '';
@@ -1336,7 +1221,6 @@
             selectedTimeStr = '';
             const notesInput = document.getElementById('soldier-notes');
             if (notesInput) notesInput.value = '';
-
             document.getElementById('confirmation-section').classList.add('hidden');
             document.getElementById('booking-section').classList.remove('hidden');
             loadSoldierProfile();
@@ -1348,32 +1232,17 @@
         async function cancelBookingByTicketCode() {
             const input = document.getElementById('cancel-ticket-input');
             const code = input ? input.value.trim().toUpperCase() : '';
-            if (!code) {
-                showStatusBanner('Enter your ticket code (like BC-1234) to cancel.', 'error');
-                if (input) input.focus();
-                return;
-            }
-
-            if (supabaseSyncEnabled && supabaseClient) {
-                await loadAppointmentsFromSupabase(false);
-            }
-
+            if (!code) { showStatusBanner('Enter your ticket code (like BC-1234) to cancel.', 'error'); if (input) input.focus(); return; }
+            if (supabaseSyncEnabled && supabaseClient) await loadAppointmentsFromSupabase(false);
             const target = appointmentsList.find(a => String(a.code || '').toUpperCase() === code && a.status !== 'cancelled');
-            if (!target) {
-                showStatusBanner(`No active booking found for ticket ${code}.`, 'error');
-                return;
-            }
-
+            if (!target) { showStatusBanner(`No active booking found for ticket ${code}.`, 'error'); return; }
             await cancelAppointment(target.id);
             if (input) input.value = '';
             showStatusBanner(`Released ticket ${code} (${target.date} at ${formatMilitaryTime(target.time)}).`, 'success');
         }
 
         function openAdminModal() {
-            if (adminUnlocked) {
-                openAdminView();
-                return;
-            }
+            if (adminUnlocked) { openAdminView(); return; }
             const modal = document.getElementById('admin-pin-modal');
             const err = document.getElementById('admin-pin-error');
             const input = document.getElementById('admin-pin-input');
@@ -1384,18 +1253,12 @@
             refreshIcons();
         }
 
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-pin-modal');
-            if (modal) modal.classList.add('hidden');
-        }
+        function closeAdminModal() { const modal = document.getElementById('admin-pin-modal'); if (modal) modal.classList.add('hidden'); }
 
         function openAdminView() {
             closeAdminModal();
-            const customerWs = document.getElementById('customer-workspace');
-            const adminWs = document.getElementById('admin-workspace');
-            if (customerWs) customerWs.classList.add('hidden');
-            if (adminWs) adminWs.classList.remove('hidden');
-
+            document.getElementById('customer-workspace')?.classList.add('hidden');
+            document.getElementById('admin-workspace')?.classList.remove('hidden');
             applyShopSubtitle();
             switchAdminTab('queue');
             populateAdminDateFilter();
@@ -1407,10 +1270,8 @@
         }
 
         function exitAdminView() {
-            const customerWs = document.getElementById('customer-workspace');
-            const adminWs = document.getElementById('admin-workspace');
-            if (adminWs) adminWs.classList.add('hidden');
-            if (customerWs) customerWs.classList.remove('hidden');
+            document.getElementById('admin-workspace')?.classList.add('hidden');
+            document.getElementById('customer-workspace')?.classList.remove('hidden');
             renderClientCalendar();
             renderTimeSlots();
             updateBookingSummary();
@@ -1421,48 +1282,25 @@
         function verifyAdminPin() {
             const input = document.getElementById('admin-pin-input');
             const err = document.getElementById('admin-pin-error');
-            if (input && input.value.trim() === adminPin) {
-                adminUnlocked = true;
-                if (err) err.classList.add('hidden');
-                openAdminView();
-            } else if (err) {
-                err.classList.remove('hidden');
-            }
+            if (input && input.value.trim() === adminPin) { adminUnlocked = true; err?.classList.add('hidden'); openAdminView(); }
+            else err?.classList.remove('hidden');
         }
 
-        function lockAdminSession() {
-            adminUnlocked = false;
-            exitAdminView();
-        }
+        function lockAdminSession() { adminUnlocked = false; exitAdminView(); }
 
         function populateAdminDateFilter() {
             const select = document.getElementById('admin-queue-date-filter');
             if (!select) return;
             const prevValue = select.value || 'ALL';
-            const dates = Array.from(
-                new Set(
-                    appointmentsList
-                        .filter(a => a.status !== 'cancelled' && a.date)
-                        .map(a => a.date)
-                )
-            ).sort();
-
-            select.innerHTML = '<option value="ALL">All Dates</option>' +
-                dates.map(d => `<option value="${d}">${d}</option>`).join('');
-
-            if (prevValue === 'ALL' || dates.includes(prevValue)) {
-                select.value = prevValue;
-            } else {
-                select.value = 'ALL';
-            }
+            const dates = Array.from(new Set(appointmentsList.filter(a => a.status !== 'cancelled' && a.date).map(a => a.date))).sort();
+            select.innerHTML = '<option value="ALL">All Dates</option>' + dates.map(d => `<option value="${d}">${d}</option>`).join('');
+            select.value = (prevValue === 'ALL' || dates.includes(prevValue)) ? prevValue : 'ALL';
         }
 
         async function refreshAdminQueue() {
             if (supabaseSyncEnabled && supabaseClient) {
                 const ok = await loadAppointmentsFromSupabase(true);
-                if (ok) {
-                    showStatusBanner('Queue synced with Supabase.', 'info');
-                }
+                if (ok) showStatusBanner('Queue synced with Supabase.', 'info');
                 return;
             }
             populateAdminDateFilter();
@@ -1473,17 +1311,11 @@
         async function completeAppointment(id) {
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
-                    const { error } = await supabaseClient
-                        .from('appointments')
-                        .update({ status: 'completed' })
-                        .eq('id', id);
+                    const { error } = await supabaseClient.from('appointments').update({ status: 'completed' }).eq('id', id);
                     if (error) throw error;
                     await loadAppointmentsFromSupabase(false);
                     return;
-                } catch (err) {
-                    showStatusBanner('Failed to mark completed in Supabase.', 'error');
-                    return;
-                }
+                } catch (err) { showStatusBanner('Failed to mark completed in Supabase.', 'error'); return; }
             }
             appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'completed' } : a);
             persistLocalAppointments();
@@ -1500,27 +1332,16 @@
             const filterSel = document.getElementById('admin-queue-date-filter');
 
             const nonCancelled = appointmentsList.filter(a => a.status !== 'cancelled');
-            const upcomingAppts = nonCancelled.filter(a => a.status !== 'completed');
-            const completedAppts = nonCancelled.filter(a => a.status === 'completed');
-            const totalRevenue = nonCancelled.reduce((sum, a) => sum + (Number(a.price) || 0), 0);
-
-            if (upcomingEl) upcomingEl.textContent = String(upcomingAppts.length);
-            if (completedEl) completedEl.textContent = String(completedAppts.length);
-            if (totalEl) totalEl.textContent = `$${totalRevenue}`;
+            if (upcomingEl) upcomingEl.textContent = String(nonCancelled.filter(a => a.status !== 'completed').length);
+            if (completedEl) completedEl.textContent = String(nonCancelled.filter(a => a.status === 'completed').length);
+            if (totalEl) totalEl.textContent = `$${nonCancelled.reduce((sum, a) => sum + (Number(a.price) || 0), 0)}`;
 
             if (!listEl) return;
             const selectedFilterDate = filterSel ? filterSel.value : 'ALL';
-            const visibleAppts = selectedFilterDate && selectedFilterDate !== 'ALL'
-                ? nonCancelled.filter(a => a.date === selectedFilterDate)
-                : nonCancelled;
+            const visibleAppts = (selectedFilterDate && selectedFilterDate !== 'ALL') ? nonCancelled.filter(a => a.date === selectedFilterDate) : nonCancelled;
 
             if (!visibleAppts.length) {
-                listEl.innerHTML = `
-                    <div class="rounded-2xl bg-tactical-900 border border-zinc-800 p-10 text-center space-y-1">
-                        <div class="text-sm font-bold text-zinc-200">No active appointments in queue</div>
-                        <div class="text-xs text-zinc-500">Share your booking link in the barracks chat to fill slots.</div>
-                    </div>
-                `;
+                listEl.innerHTML = `<div class="rounded-2xl bg-tactical-900 border border-zinc-800 p-10 text-center space-y-1"><div class="text-sm font-bold text-zinc-200">No active appointments in queue</div><div class="text-xs text-zinc-500">Share your booking link in the barracks chat to fill slots.</div></div>`;
                 return;
             }
 
@@ -1539,22 +1360,8 @@
                             ${appt.notes ? `<div class="text-[11px] text-zinc-400">Notes: ${escapeHtml(appt.notes)}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-2 self-start sm:self-center">
-                            ${!isDone ? `
-                                <button
-                                    type="button"
-                                    onclick="completeAppointment('${appt.id}')"
-                                    class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold"
-                                >
-                                    Complete
-                                </button>
-                            ` : ''}
-                            <button
-                                type="button"
-                                onclick="cancelAppointment('${appt.id}')"
-                                class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold"
-                            >
-                                Cancel
-                            </button>
+                            ${!isDone ? `<button type="button" onclick="completeAppointment('${appt.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">Complete</button>` : ''}
+                            <button type="button" onclick="cancelAppointment('${appt.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold">Cancel</button>
                         </div>
                     </div>
                 `;
@@ -1562,30 +1369,16 @@
         }
 
         function switchAdminTab(tabName) {
-            const tabs = ['queue', 'schedule', 'shop'];
-            tabs.forEach(t => {
+            ['queue', 'schedule', 'shop'].forEach(t => {
                 const btn = document.getElementById(`admin-tab-${t}`);
                 const panel = document.getElementById(`admin-panel-${t}`);
                 const active = t === tabName;
-                if (btn) {
-                    btn.className = active
-                        ? 'py-2.5 rounded-xl bg-gold-500 text-zinc-950 font-bold'
-                        : 'py-2.5 rounded-xl text-zinc-400 hover:text-white';
-                }
-                if (panel) {
-                    if (active) panel.classList.remove('hidden');
-                    else panel.classList.add('hidden');
-                }
+                if (btn) btn.className = active ? 'py-2.5 rounded-xl bg-gold-500 text-zinc-950 font-bold' : 'py-2.5 rounded-xl text-zinc-400 hover:text-white';
+                if (panel) panel.classList.toggle('hidden', !active);
             });
-
             if (tabName === 'queue') renderAdminQueue();
-            if (tabName === 'schedule') {
-                renderAdminCalendar();
-                renderAdminDaySlots();
-            }
-            if (tabName === 'shop') {
-                renderAdminServicesEditor();
-            }
+            if (tabName === 'schedule') { renderAdminCalendar(); renderAdminDaySlots(); }
+            if (tabName === 'shop') renderAdminServicesEditor();
         }
 
         function renderAdminServicesEditor() {
@@ -1594,40 +1387,10 @@
             container.innerHTML = cutServices.map((svc, idx) => `
                 <div class="rounded-xl bg-tactical-800/70 border border-zinc-700/80 p-3 space-y-2" data-svc-idx="${idx}">
                     <div class="flex items-center gap-2">
-                        <input
-                            type="text"
-                            data-field="name"
-                            value="${escapeHtml(svc.name)}"
-                            placeholder="Cut Name (e.g., Taper Fade)"
-                            class="flex-1 rounded-lg bg-tactical-900 border border-zinc-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-gold-400"
-                        >
-                        <div class="relative w-24 shrink-0">
-                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">$</span>
-                            <input
-                                type="number"
-                                min="0"
-                                step="1"
-                                data-field="price"
-                                value="${Number(svc.price) || 0}"
-                                class="w-full rounded-lg bg-tactical-900 border border-zinc-700 pl-6 pr-2 py-1.5 text-xs text-white focus:outline-none focus:border-gold-400"
-                            >
-                        </div>
-                        <button
-                            type="button"
-                            onclick="removeAdminServiceRow(${idx})"
-                            title="Remove cut"
-                            class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 shrink-0"
-                        >
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
+                        <input type="text" data-field="name" value="${escapeHtml(svc.name)}" placeholder="Cut Name" class="flex-1 rounded-lg bg-tactical-900 border border-zinc-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-gold-400">
+                        <button type="button" onclick="removeAdminServiceRow(${idx})" title="Remove cut" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
-                    <input
-                        type="text"
-                        data-field="desc"
-                        value="${escapeHtml(svc.desc || '')}"
-                        placeholder="Short description shown on booking card"
-                        class="w-full rounded-lg bg-tactical-900 border border-zinc-700 px-2.5 py-1.5 text-[11px] text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-gold-400"
-                    >
+                    <input type="text" data-field="desc" value="${escapeHtml(svc.desc || '')}" placeholder="Short description shown on booking card" class="w-full rounded-lg bg-tactical-900 border border-zinc-700 px-2.5 py-1.5 text-[11px] text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-gold-400">
                 </div>
             `).join('');
             refreshIcons();
@@ -1639,43 +1402,24 @@
             const rows = container.querySelectorAll('[data-svc-idx]');
             const updated = [];
             rows.forEach((row, i) => {
-                const nameEl = row.querySelector('[data-field="name"]');
-                const priceEl = row.querySelector('[data-field="price"]');
-                const descEl = row.querySelector('[data-field="desc"]');
-                const name = nameEl ? nameEl.value.trim() : '';
+                const name = row.querySelector('[data-field="name"]')?.value.trim() || '';
                 if (!name) return;
-                const price = Math.max(0, Number(priceEl ? priceEl.value : 0) || 0);
-                const desc = descEl ? descEl.value.trim() : '';
+                const desc = row.querySelector('[data-field="desc"]')?.value.trim() || '';
                 const existing = cutServices[i];
-                updated.push({
-                    id: (existing && existing.id) ? existing.id : `cut-${Date.now()}-${i}`,
-                    name,
-                    price,
-                    duration: 30,
-                    desc
-                });
+                updated.push({ id: existing?.id || `cut-${Date.now()}-${i}`, name, duration: 30, desc });
             });
             return updated;
         }
 
         function addAdminServiceRow() {
             cutServices = collectAdminServicesFromEditor();
-            cutServices.push({
-                id: `cut-${Date.now()}`,
-                name: 'New Cut',
-                price: 10,
-                duration: 30,
-                desc: 'Describe what is included'
-            });
+            cutServices.push({ id: `cut-${Date.now()}`, name: 'New Cut', duration: 30, desc: 'Describe what is included' });
             renderAdminServicesEditor();
         }
 
         function removeAdminServiceRow(idx) {
             cutServices = collectAdminServicesFromEditor();
-            if (cutServices.length <= 1) {
-                showStatusBanner('Keep at least one haircut option on the menu.', 'error');
-                return;
-            }
+            if (cutServices.length <= 1) { showStatusBanner('Keep at least one haircut option on the menu.', 'error'); return; }
             cutServices.splice(idx, 1);
             renderAdminServicesEditor();
         }
@@ -1683,15 +1427,10 @@
         function stepAdminCalendarMonth(delta) {
             const minYear = allDaysCache.length ? allDaysCache[0].year : new Date().getFullYear();
             const minMonth = allDaysCache.length ? allDaysCache[0].monthIndex : new Date().getMonth();
-            const maxYear = 2027;
-            const maxMonth = 11;
-
             let y = activeAdminMonth.year;
             let m = activeAdminMonth.monthIndex + delta;
-            if (m < 0) { m = 11; y -= 1; }
-            else if (m > 11) { m = 0; y += 1; }
-
-            if ((y * 12 + m) < (minYear * 12 + minMonth) || (y * 12 + m) > (maxYear * 12 + maxMonth)) return;
+            if (m < 0) { m = 11; y -= 1; } else if (m > 11) { m = 0; y += 1; }
+            if ((y * 12 + m) < (minYear * 12 + minMonth) || (y * 12 + m) > (2027 * 12 + 11)) return;
             activeAdminMonth = { year: y, monthIndex: m };
             renderAdminCalendar();
         }
@@ -1700,154 +1439,79 @@
             const gridEl = document.getElementById('admin-calendar-grid');
             const titleEl = document.getElementById('admin-calendar-month-title');
             if (!gridEl || !titleEl) return;
-
             const { year, monthIndex } = activeAdminMonth;
-            titleEl.textContent = new Date(year, monthIndex, 1).toLocaleDateString('en-US', {
-                month: 'long',
-                year: 'numeric'
-            });
-
+            titleEl.textContent = new Date(year, monthIndex, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
             const firstDay = new Date(year, monthIndex, 1).getDay();
             const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
             const validSet = new Set(allDaysCache.map(d => d.dateStr));
-
             let html = '';
-            for (let i = 0; i < firstDay; i++) {
-                html += `<div class="h-8"></div>`;
-            }
-
+            for (let i = 0; i < firstDay; i++) html += `<div class="h-8"></div>`;
             for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-                const mm = String(monthIndex + 1).padStart(2, '0');
-                const dd = String(dayNum).padStart(2, '0');
-                const dateStr = `${year}-${mm}-${dd}`;
+                const dateStr = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
                 const valid = validSet.has(dateStr);
                 const blocked = isDayBlockedByBarber(dateStr);
                 const selected = dateStr === adminSelectedDateStr;
-
                 let cls = 'h-8 rounded-lg text-[11px] font-semibold flex items-center justify-center border transition-all ';
-                if (!valid) {
-                    cls += 'bg-zinc-900/30 text-zinc-700 border-zinc-800/40 cursor-not-allowed';
-                } else if (selected) {
-                    cls += 'bg-gold-500 text-zinc-950 font-bold border-gold-300';
-                } else if (blocked) {
-                    cls += 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-                } else {
-                    cls += 'bg-tactical-900 text-zinc-200 border-zinc-700 hover:border-gold-400/60';
-                }
-
-                html += `
-                    <button
-                        type="button"
-                        ${valid ? `onclick="selectAdminDate('${dateStr}')"` : 'disabled'}
-                        class="${cls}"
-                    >
-                        ${dayNum}
-                    </button>
-                `;
+                if (!valid) cls += 'bg-zinc-900/30 text-zinc-700 border-zinc-800/40 cursor-not-allowed';
+                else if (selected) cls += 'bg-gold-500 text-zinc-950 font-bold border-gold-300';
+                else if (blocked) cls += 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                else cls += 'bg-tactical-900 text-zinc-200 border-zinc-700 hover:border-gold-400/60';
+                html += `<button type="button" ${valid ? `onclick="selectAdminDate('${dateStr}')"` : 'disabled'} class="${cls}">${dayNum}</button>`;
             }
-
             gridEl.innerHTML = html;
         }
 
-        function selectAdminDate(dateStr) {
-            adminSelectedDateStr = dateStr;
-            renderAdminCalendar();
-            renderAdminDaySlots();
-        }
+        function selectAdminDate(dateStr) { adminSelectedDateStr = dateStr; renderAdminCalendar(); renderAdminDaySlots(); }
 
         function renderAdminDaySlots() {
             const labelEl = document.getElementById('admin-selected-date-label');
             const toggleBtn = document.getElementById('admin-toggle-day-btn');
             const slotsGrid = document.getElementById('admin-day-slots-grid');
             if (!slotsGrid) return;
-
-            if (!adminSelectedDateStr) {
-                if (labelEl) labelEl.textContent = 'No date selected';
-                slotsGrid.innerHTML = `<div class="col-span-full text-zinc-500">Select a date on the calendar.</div>`;
-                return;
-            }
-
+            if (!adminSelectedDateStr) { if (labelEl) labelEl.textContent = 'No date selected'; slotsGrid.innerHTML = `<div class="col-span-full text-zinc-500">Select a date on the calendar.</div>`; return; }
             const dayObj = allDaysCache.find(d => d.dateStr === adminSelectedDateStr);
-            if (labelEl) {
-                labelEl.textContent = dayObj ? dayObj.fullLabel : adminSelectedDateStr;
-            }
-
+            if (labelEl) labelEl.textContent = dayObj ? dayObj.fullLabel : adminSelectedDateStr;
             const dayBlocked = isDayBlockedByBarber(adminSelectedDateStr);
             if (toggleBtn) {
                 toggleBtn.textContent = dayBlocked ? 'Unblock Full Day' : 'Block Full Day';
-                toggleBtn.className = dayBlocked
-                    ? 'px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold'
-                    : 'px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold';
+                toggleBtn.className = dayBlocked ? 'px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold' : 'px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold';
             }
-
-            const slots = getSlotsForDate(adminSelectedDateStr);
-            slotsGrid.innerHTML = slots.map(slot => {
+            slotsGrid.innerHTML = getSlotsForDate(adminSelectedDateStr).map(slot => {
                 const blocked = isSlotBlockedByBarber(adminSelectedDateStr, slot);
                 const taken = isSlotTaken(adminSelectedDateStr, slot);
-                let cls = 'py-2 px-2.5 rounded-lg text-[11px] font-semibold border flex items-center justify-between transition-all ';
-                if (blocked) {
-                    cls += 'bg-rose-500/20 border-rose-500/40 text-rose-300';
-                } else {
-                    cls += 'bg-tactical-900 border-zinc-700 text-zinc-200 hover:border-gold-400/70';
-                }
-                const tag = blocked ? 'Off' : taken ? 'Booked' : 'Open';
-                return `
-                    <button type="button" onclick="toggleAdminSlotBlock('${slot}')" class="${cls}">
-                        <span>${formatMilitaryTime(slot)}</span>
-                        <span class="text-[10px] uppercase">${tag}</span>
-                    </button>
-                `;
+                const cls = blocked ? 'py-2 px-2.5 rounded-lg text-[11px] font-semibold border flex items-center justify-between transition-all bg-rose-500/20 border-rose-500/40 text-rose-300' : 'py-2 px-2.5 rounded-lg text-[11px] font-semibold border flex items-center justify-between transition-all bg-tactical-900 border-zinc-700 text-zinc-200 hover:border-gold-400/70';
+                return `<button type="button" onclick="toggleAdminSlotBlock('${slot}')" class="${cls}"><span>${formatMilitaryTime(slot)}</span><span class="text-[10px] uppercase">${blocked ? 'Off' : taken ? 'Booked' : 'Open'}</span></button>`;
             }).join('');
         }
 
         function toggleBlockSelectedDay() {
             if (!adminSelectedDateStr) return;
-            if (isDayBlockedByBarber(adminSelectedDateStr)) {
-                blockedDaysList = blockedDaysList.filter(d => d !== adminSelectedDateStr);
-                showStatusBanner(`Unblocked full day ${adminSelectedDateStr}.`, 'info');
-            } else {
-                blockedDaysList.push(adminSelectedDateStr);
-                showStatusBanner(`Blocked full day ${adminSelectedDateStr}.`, 'info');
-            }
-            persistAdminSchedule();
-            renderAdminCalendar();
-            renderAdminDaySlots();
-            renderClientCalendar();
-            renderTimeSlots();
+            if (isDayBlockedByBarber(adminSelectedDateStr)) { blockedDaysList = blockedDaysList.filter(d => d !== adminSelectedDateStr); showStatusBanner(`Unblocked full day ${adminSelectedDateStr}.`, 'info'); }
+            else { blockedDaysList.push(adminSelectedDateStr); showStatusBanner(`Blocked full day ${adminSelectedDateStr}.`, 'info'); }
+            persistAdminSchedule(); renderAdminCalendar(); renderAdminDaySlots(); renderClientCalendar(); renderTimeSlots();
         }
 
         function toggleAdminSlotBlock(slot) {
             if (!adminSelectedDateStr || !slot) return;
             const current = Array.isArray(blockedSlotsMap[adminSelectedDateStr]) ? [...blockedSlotsMap[adminSelectedDateStr]] : [];
             const idx = current.indexOf(slot);
-            if (idx >= 0) current.splice(idx, 1);
-            else current.push(slot);
-            if (current.length) blockedSlotsMap[adminSelectedDateStr] = current;
-            else delete blockedSlotsMap[adminSelectedDateStr];
-            persistAdminSchedule();
-            renderAdminDaySlots();
-            renderClientCalendar();
-            renderTimeSlots();
+            if (idx >= 0) current.splice(idx, 1); else current.push(slot);
+            if (current.length) blockedSlotsMap[adminSelectedDateStr] = current; else delete blockedSlotsMap[adminSelectedDateStr];
+            persistAdminSchedule(); renderAdminDaySlots(); renderClientCalendar(); renderTimeSlots();
         }
 
         async function saveShopAndPinSettings() {
-            const subInput = document.getElementById('admin-shop-subtitle');
-            const sigInput = document.getElementById('admin-signal-url');
-            const pinInput = document.getElementById('admin-new-pin');
-            const nextSubtitle = subInput ? subInput.value.trim() : '';
-            const nextSignal = sigInput ? sigInput.value.trim() : '';
-            const nextPin = pinInput ? pinInput.value.trim() : '';
+            const nextSubtitle = document.getElementById('admin-shop-subtitle')?.value.trim() || '';
+            const nextSignal = document.getElementById('admin-signal-url')?.value.trim() || '';
+            const nextPin = document.getElementById('admin-new-pin')?.value.trim() || '';
             const editedServices = collectAdminServicesFromEditor();
 
             if (editedServices.length) {
                 cutServices = editedServices;
-                if (!cutServices.some(c => c.id === selectedCutObj.id)) {
-                    selectedCutObj = cutServices[0];
-                }
+                if (!cutServices.some(c => c.id === selectedCutObj.id)) selectedCutObj = cutServices[0];
                 renderCutServices();
                 updateBookingSummary();
             }
-
             if (nextSubtitle) shopSubtitle = nextSubtitle;
             if (nextSignal) signalGroupUrl = nextSignal;
             if (nextPin && /^\d{4,6}$/.test(nextPin)) adminPin = nextPin;
@@ -1862,14 +1526,12 @@
 
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
-                    const { error } = await supabaseClient
-                        .from('shop_settings')
-                        .upsert([
-                            { key: 'admin_pin', value: adminPin },
-                            { key: 'shop_subtitle', value: shopSubtitle },
-                            { key: 'signal_url', value: signalGroupUrl },
-                            { key: 'cut_services', value: JSON.stringify(cutServices) }
-                        ], { onConflict: 'key' });
+                    const { error } = await supabaseClient.from('shop_settings').upsert([
+                        { key: 'admin_pin', value: adminPin },
+                        { key: 'shop_subtitle', value: shopSubtitle },
+                        { key: 'signal_url', value: signalGroupUrl },
+                        { key: 'cut_services', value: JSON.stringify(cutServices) }
+                    ], { onConflict: 'key' });
                     if (error) throw error;
                     showStatusBanner('Saved & synced shop info, menu, Signal link, and PIN across all devices!', 'success');
                     return;
@@ -1878,82 +1540,42 @@
                     return;
                 }
             }
-
             showStatusBanner('Saved shop info, menu, Signal link, and PIN settings.', 'success');
         }
 
         async function cancelAppointment(id) {
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
-                    const { error } = await supabaseClient
-                        .from('appointments')
-                        .update({ status: 'cancelled' })
-                        .eq('id', id);
+                    const { error } = await supabaseClient.from('appointments').update({ status: 'cancelled' }).eq('id', id);
                     if (error) throw error;
                     await loadAppointmentsFromSupabase(false);
                     showStatusBanner('Appointment cancelled and slot reopened.', 'info');
                     return;
-                } catch (err) {
-                    showStatusBanner('Failed to cancel appointment in Supabase.', 'error');
-                    return;
-                }
+                } catch (err) { showStatusBanner('Failed to cancel appointment in Supabase.', 'error'); return; }
             }
             appointmentsList = appointmentsList.map(a => a.id === id ? { ...a, status: 'cancelled' } : a);
-            persistLocalAppointments();
-            populateAdminDateFilter();
-            renderAdminQueue();
-            renderClientCalendar();
-            renderTimeSlots();
-            updateBookingSummary();
+            persistLocalAppointments(); populateAdminDateFilter(); renderAdminQueue(); renderClientCalendar(); renderTimeSlots(); updateBookingSummary();
         }
 
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-        });
-
-        window.addEventListener('appinstalled', () => {
-            deferredInstallPrompt = null;
-            const card = document.getElementById('install-app-card');
-            if (card) card.classList.add('hidden');
-            showStatusBanner('Barracks Cuts app installed on your device!', 'success');
-        });
+        if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; document.getElementById('install-app-card')?.classList.add('hidden'); showStatusBanner('Barracks Cuts app installed on your device!', 'success'); });
 
         function handleInstallAppClick() {
             if (deferredInstallPrompt) {
                 deferredInstallPrompt.prompt();
-                deferredInstallPrompt.userChoice.then((choice) => {
-                    if (choice.outcome === 'accepted') {
-                        showStatusBanner('Installing Barracks Cuts...', 'success');
-                    }
-                    deferredInstallPrompt = null;
-                }).catch(() => {
-                    deferredInstallPrompt = null;
-                });
+                deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; }).catch(() => { deferredInstallPrompt = null; });
             } else {
-                const modal = document.getElementById('install-guide-modal');
-                if (modal) modal.classList.remove('hidden');
+                document.getElementById('install-guide-modal')?.classList.remove('hidden');
                 refreshIcons();
             }
         }
-
-        function closeInstallGuideModal() {
-            const modal = document.getElementById('install-guide-modal');
-            if (modal) modal.classList.add('hidden');
-        }
+        function closeInstallGuideModal() { document.getElementById('install-guide-modal')?.classList.add('hidden'); }
 
         document.addEventListener('DOMContentLoaded', () => {
             try {
-                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-                if (isStandalone) {
-                    const card = document.getElementById('install-app-card');
-                    if (card) card.classList.add('hidden');
+                if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                    document.getElementById('install-app-card')?.classList.add('hidden');
                 }
                 applyShopSubtitle();
                 loadSoldierProfile();
@@ -1966,21 +1588,12 @@
                     loadSharedSettingsFromSupabase();
                     loadAppointmentsFromSupabase(false);
                     if (typeof supabaseClient.channel === 'function') {
-                        supabaseClient
-                            .channel('barrackscuts-appointments-live')
-                            .on(
-                                'postgres_changes',
-                                { event: '*', schema: 'public', table: 'appointments' },
-                                () => {
-                                    loadAppointmentsFromSupabase(false);
-                                }
-                            )
+                        supabaseClient.channel('barrackscuts-appointments-live')
+                            .on('postgres_changes', { event: '*', schema: 'public', table: 'appointments' }, () => loadAppointmentsFromSupabase(false))
                             .subscribe();
                     }
                 }
-            } catch (err) {
-                console.error('Initialization error:', err);
-            }
+            } catch (err) { console.error('Initialization error:', err); }
         });
     </script>
 </body>
