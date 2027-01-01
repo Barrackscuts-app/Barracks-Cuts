@@ -737,18 +737,19 @@
 
         /**
          * Sends a silent background push alert to the ntfy app for new bookings & cancellations.
+         * Uses URL query params instead of custom headers to avoid browser CORS preflight blocks.
          */
         function sendBarberNotification(title, message, priority = 'default', tags = 'scissors') {
             if (!NTFY_TOPIC) return;
             try {
-                fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
+                const params = new URLSearchParams({
+                    title: title || 'Barracks Cuts',
+                    priority: priority || 'default',
+                    tags: tags || 'scissors'
+                });
+                fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?${params.toString()}`, {
                     method: 'POST',
-                    headers: {
-                        'Title': title,
-                        'Priority': priority,
-                        'Tags': tags
-                    },
-                    body: message
+                    body: message || ''
                 }).catch(() => {});
             } catch (e) {}
         }
