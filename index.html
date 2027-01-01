@@ -112,28 +112,27 @@
                         <i data-lucide="link" class="w-3.5 h-3.5"></i>
                         <span>Copy Signal</span>
                     </button>
-                    <span class="px-3 py-1 rounded-lg bg-tactical-800 border border-zinc-700 text-xs font-medium text-zinc-300">
+                    <span class="px-3 py-1 rounded-lg bg-tactical-800 border border-zinc-700 text-xs text-zinc-300">
                         Walk-ins subject to open chair
                     </span>
                 </div>
             </div>
 
-            <!-- Signal Group Chat Updates Banner -->
-            <div class="rounded-2xl bg-sky-500/10 border border-sky-400/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <!-- Signal Group Announcement Banner -->
+            <div class="rounded-2xl bg-sky-500/10 border border-sky-500/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                 <div class="flex items-start sm:items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0 mt-0.5 sm:mt-0">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0 mt-0.5 sm:mt-0">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                     </div>
-                    <p class="text-xs text-sky-100 leading-relaxed">
+                    <p class="text-xs text-sky-100 leading-snug">
                         <strong class="text-sky-300">Schedule Updates on Signal:</strong> If your appointment is cancelled, shifted, or a chair opens early, updates will be posted in the Signal group chat.
                     </p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                <div class="flex items-center gap-2 shrink-0">
                     <a
                         href="https://signal.group/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        onclick="this.href = signalGroupUrl || 'https://signal.group/';"
                         class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-semibold flex items-center gap-1.5 transition-all"
                     >
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -149,6 +148,48 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Barber's Work Showcase (Photos + 1 Video) -->
+            <section id="gallery-section" class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 sm:p-5 space-y-3 shadow-xl">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="camera" class="w-4 h-4 text-gold-400"></i>
+                        <h2 class="font-display text-base uppercase tracking-wider font-bold text-white">Recent Cuts &amp; Work</h2>
+                    </div>
+                    <span class="text-[11px] text-zinc-400">AR 670-1 sharp</span>
+                </div>
+                <div class="space-y-2.5">
+                    <!-- Top Row: 3 Photos -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <!-- Replace src="..." with your uploaded photo filenames in GitHub (e.g., cut1.jpg, cut2.jpg, cut3.jpg) -->
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
+                            <img src="cut1.jpg" alt="Skin Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut1.jpg</span></div>
+                        </div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
+                            <img src="cut2.jpg" alt="Taper Fade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut2.jpg</span></div>
+                        </div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative group">
+                            <img src="cut3.jpg" alt="Lineup" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut3.jpg</span></div>
+                        </div>
+                    </div>
+                    <!-- Bottom Row: 2 Videos -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <!-- Replace src="..." with your uploaded video filename in GitHub (e.g., cut-video.mp4) -->
+                        <div class="aspect-video rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
+                            <video src="cut-video.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut-video.mp4</span></div>
+                        </div>
+                        <!-- Second video slot -->
+                        <div class="aspect-video rounded-xl overflow-hidden bg-tactical-800 border border-zinc-800 flex items-center justify-center relative">
+                            <video src="cut-video2.mp4" controls playsinline muted class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"></video>
+                            <div class="hidden text-center p-2 text-[10px] text-zinc-500">Upload <span class="font-mono text-zinc-300">cut-video2.mp4</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- Booking Form Card -->
             <section id="booking-section" class="rounded-2xl bg-tactical-900 border border-zinc-800 p-4 sm:p-6 space-y-6 shadow-xl">
@@ -225,6 +266,28 @@
                     <div>
                         <label for="soldier-notes" class="block text-xs font-medium text-zinc-300 mb-1">Cut Notes (Optional)</label>
                         <input id="soldier-notes" type="text" placeholder="e.g., Mid skin fade, leave top textured" class="w-full rounded-xl bg-tactical-800 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400">
+                    </div>
+
+                    <!-- Donation Add-ons & Estimated Donation Input -->
+                    <div class="rounded-xl bg-tactical-800/60 border border-zinc-700/80 p-3.5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Donations &amp; Optional Add-Ons</span>
+                            <span class="text-[11px] text-zinc-300">$15 donations are most welcomed</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="flex items-center gap-2.5 rounded-lg bg-tactical-900 border border-zinc-700 px-3 py-2 cursor-pointer hover:border-gold-400/60">
+                                <input id="addon-mustache" type="checkbox" onchange="updateBookingSummary()" class="w-4 h-4 accent-yellow-400">
+                                <span class="text-xs text-zinc-200 font-medium">Mustache <span class="text-gold-400 font-semibold">(+$3 donation)</span></span>
+                            </label>
+                            <label class="flex items-center gap-2.5 rounded-lg bg-tactical-900 border border-zinc-700 px-3 py-2 cursor-pointer hover:border-gold-400/60">
+                                <input id="addon-eyebrows" type="checkbox" onchange="updateBookingSummary()" class="w-4 h-4 accent-yellow-400">
+                                <span class="text-xs text-zinc-200 font-medium">Eyebrows <span class="text-gold-400 font-semibold">(+$5 donation)</span></span>
+                            </label>
+                        </div>
+                        <div>
+                            <label for="soldier-tip-amount" class="block text-xs font-medium text-zinc-300 mb-1">Estimated Donation ($)</label>
+                            <input id="soldier-tip-amount" type="number" min="0" step="1" placeholder="15" oninput="updateBookingSummary()" class="w-full sm:w-44 rounded-xl bg-tactical-900 border border-zinc-700 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400">
+                        </div>
                     </div>
                 </div>
 
@@ -450,7 +513,7 @@
                     <div id="admin-completed-count" class="font-display text-3xl font-bold text-emerald-400 mt-1.5">0</div>
                 </div>
                 <div class="rounded-2xl bg-tactical-900 border border-zinc-800 p-5">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Est. Total</div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Est. Donations</div>
                     <div id="admin-est-total" class="font-display text-3xl font-bold text-gold-400 mt-1.5">$0</div>
                 </div>
             </div>
@@ -611,7 +674,7 @@
         }
 
         function extractCashAppHandle() {
-            const match = shopSubtitle.match(/\$[A-Za-z0-9_]+/);
+            const match = String(shopSubtitle || '').match(/\$[A-Za-z0-9_]+/);
             return match ? match[0] : '$BarracksBarber';
         }
 
@@ -639,7 +702,8 @@
         }
 
         function copySignalLink(btnEl) {
-            copyTextValue(signalGroupUrl || 'https://signal.group/', 'Signal link', btnEl);
+            const normalizedUrl = (signalGroupUrl || 'https://signal.group/').trim();
+            copyTextValue(normalizedUrl, 'Signal link', btnEl);
         }
 
         function fallbackCopyText(text, onDone) {
@@ -715,21 +779,22 @@
                     .select('key, value');
                 if (error || !Array.isArray(data)) return;
                 data.forEach(row => {
-                    if (row.key === 'admin_pin' && row.value && /^\d{4,6}$/.test(String(row.value))) {
-                        adminPin = String(row.value);
+                    const cleanVal = typeof row.value === 'string' ? row.value.trim() : row.value;
+                    if (row.key === 'admin_pin' && cleanVal && /^\d{4,6}$/.test(String(cleanVal))) {
+                        adminPin = String(cleanVal);
                         try { localStorage.setItem('barrackscuts_admin_pin_v1', adminPin); } catch (e) {}
                     }
-                    if (row.key === 'shop_subtitle' && row.value) {
-                        shopSubtitle = String(row.value);
+                    if (row.key === 'shop_subtitle' && cleanVal) {
+                        shopSubtitle = String(cleanVal);
                         try { localStorage.setItem('barrackscuts_shop_subtitle_v1', shopSubtitle); } catch (e) {}
                     }
-                    if (row.key === 'signal_url' && row.value) {
-                        signalGroupUrl = String(row.value);
+                    if (row.key === 'signal_url' && cleanVal) {
+                        signalGroupUrl = String(cleanVal);
                         try { localStorage.setItem('barrackscuts_signal_url_v1', signalGroupUrl); } catch (e) {}
                     }
-                    if (row.key === 'cut_services' && row.value) {
+                    if (row.key === 'cut_services' && cleanVal) {
                         try {
-                            const parsed = JSON.parse(row.value);
+                            const parsed = JSON.parse(cleanVal);
                             if (Array.isArray(parsed) && parsed.length) {
                                 cutServices = parsed;
                                 if (!cutServices.some(c => c.id === selectedCutObj.id)) {
@@ -850,6 +915,11 @@
         let selectedCutObj = cutServices[0];
 
         function applyShopSubtitle() {
+            const cleanSubtitle = String(shopSubtitle || '').trim() || 'Bldg 214, Room 108 • Cash or CashApp: $BarracksBarber';
+            const cleanSignal = String(signalGroupUrl || '').trim() || 'https://signal.group/';
+            shopSubtitle = cleanSubtitle;
+            signalGroupUrl = cleanSignal;
+
             const el = document.getElementById('shop-location-subtitle');
             if (el) el.textContent = shopSubtitle;
             const barEl = document.getElementById('shop-location-bar-text');
@@ -857,7 +927,9 @@
             const adminHdr = document.getElementById('admin-shop-subtitle-header');
             if (adminHdr) adminHdr.textContent = shopSubtitle;
             const signalLink = document.getElementById('signal-join-link');
-            if (signalLink) signalLink.href = signalGroupUrl || 'https://signal.group/';
+            if (signalLink) signalLink.href = signalGroupUrl;
+            const bannerSignalLinks = document.querySelectorAll('a[href^="https://signal.group"]');
+            bannerSignalLinks.forEach(a => { a.href = signalGroupUrl; });
             const adminSubInput = document.getElementById('admin-shop-subtitle');
             if (adminSubInput) adminSubInput.value = shopSubtitle;
             const adminSignalInput = document.getElementById('admin-signal-url');
@@ -963,7 +1035,7 @@
                     >
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="font-bold text-sm text-white">${cut.name}</span>
-                            <span class="font-display text-base font-bold text-gold-400">$${cut.price}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 border border-gold-400/30">Donation-Based</span>
                         </div>
                         <p class="text-xs text-zinc-400 leading-snug">${cut.desc}</p>
                     </button>
@@ -1083,30 +1155,71 @@
             if (hintEl) hintEl.textContent = isWeekendDateStr(selectedDateStr) ? 'Weekend Hours: 0900 onward' : 'Weekday Hours: 1700 and after';
 
             if (!selectedDateStr || isDayBlockedByBarber(selectedDateStr)) {
-                grid.innerHTML = `<div class="col-span-full rounded-xl bg-tactical-800/60 border border-zinc-800 p-4 text-center text-xs text-zinc-400">No slots available on this date.</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center text-xs text-zinc-400 py-4 rounded-xl bg-tactical-800/50 border border-zinc-800">Barber is off this day. Pick another date on the calendar.</div>`;
                 return;
             }
 
-            grid.innerHTML = getSlotsForDate(selectedDateStr).map(slot => {
+            const slots = getSlotsForDate(selectedDateStr);
+            grid.innerHTML = slots.map(slot => {
                 const taken = isSlotTaken(selectedDateStr, slot);
                 const blocked = isSlotBlockedByBarber(selectedDateStr, slot);
-                const unavailable = taken || blocked;
-                const active = selectedTimeStr === slot && !unavailable;
+                const disabled = taken || blocked;
+                const active = !disabled && selectedTimeStr === slot;
 
-                let cls = 'py-2.5 px-3 rounded-xl text-xs font-semibold border flex items-center justify-between transition-all ';
-                if (unavailable) cls += 'bg-zinc-900/50 border-zinc-800/70 text-zinc-600 cursor-not-allowed';
-                else if (active) cls += 'bg-gold-500 border-gold-300 text-zinc-950 font-bold shadow-sm';
-                else cls += 'bg-tactical-800/80 border-zinc-700 text-zinc-200 hover:border-gold-400/70 hover:bg-tactical-800';
+                let cls = 'py-2.5 px-3 rounded-xl text-xs font-semibold border flex flex-col items-center justify-center transition-all ';
+                if (disabled) {
+                    cls += 'bg-zinc-900/60 border-zinc-800/60 text-zinc-600 cursor-not-allowed line-through';
+                } else if (active) {
+                    cls += 'bg-gold-500 border-gold-300 text-zinc-950 font-bold shadow-sm';
+                } else {
+                    cls += 'bg-tactical-900 border-zinc-700 text-zinc-100 hover:border-gold-400/70 hover:bg-tactical-800';
+                }
 
-                const statusTag = taken ? 'Booked' : blocked ? 'Off' : active ? 'Selected' : 'Open';
-                return `<button type="button" ${unavailable ? 'disabled' : `onclick="selectTimeSlot('${slot}')"`} class="${cls}"><span>${formatMilitaryTime(slot)}</span><span class="text-[10px] uppercase tracking-wider opacity-80">${statusTag}</span></button>`;
+                const statusText = blocked ? 'Off' : taken ? 'Taken' : active ? 'Selected' : 'Open';
+                return `
+                    <button
+                        type="button"
+                        ${disabled ? 'disabled' : `onclick="selectTimeSlot('${slot}')"`}
+                        class="${cls}"
+                    >
+                        <span>${formatMilitaryTime(slot)}</span>
+                        <span class="text-[10px] uppercase opacity-80">${statusText}</span>
+                    </button>
+                `;
             }).join('');
         }
 
-        function selectTimeSlot(slot) {
-            selectedTimeStr = slot;
+        function selectTimeSlot(timeStr) {
+            if (!selectedDateStr || isSlotTaken(selectedDateStr, timeStr) || isSlotBlockedByBarber(selectedDateStr, timeStr)) {
+                return;
+            }
+            selectedTimeStr = timeStr;
             renderTimeSlots();
             updateBookingSummary();
+        }
+
+        function getEstimatedTipDetails() {
+            const tipInput = document.getElementById('soldier-tip-amount');
+            const mustacheCb = document.getElementById('addon-mustache');
+            const eyebrowsCb = document.getElementById('addon-eyebrows');
+
+            const baseTip = Math.max(0, Number(tipInput ? tipInput.value : 0) || 0);
+            const addons = [];
+            let addonTotal = 0;
+            if (mustacheCb && mustacheCb.checked) {
+                addons.push('Mustache (+$3)');
+                addonTotal += 3;
+            }
+            if (eyebrowsCb && eyebrowsCb.checked) {
+                addons.push('Eyebrows (+$5)');
+                addonTotal += 5;
+            }
+            return {
+                baseTip,
+                addonTotal,
+                totalTip: baseTip + addonTotal,
+                addonsText: addons.join(', ')
+            };
         }
 
         function updateBookingSummary() {
@@ -1117,8 +1230,9 @@
             if (!cutLine || !dtLine || !badge) return;
 
             const activeCount = appointmentsList.filter(a => a.status !== 'cancelled').length;
+            const tipDetails = getEstimatedTipDetails();
             if (tallyEl) tallyEl.textContent = `• ${activeCount} ${activeCount === 1 ? 'cut' : 'cuts'} booked`;
-            cutLine.textContent = `${selectedCutObj.name} — $${selectedCutObj.price}`;
+            cutLine.textContent = `${selectedCutObj.name}${tipDetails.addonsText ? ' + ' + tipDetails.addonsText : ''} — Est. Donation: $${tipDetails.totalTip}`;
             const dayObj = allDaysCache.find(d => d.dateStr === selectedDateStr);
             dtLine.textContent = `${dayObj ? dayObj.fullLabel : (selectedDateStr || 'No date')} • ${selectedTimeStr ? formatMilitaryTime(selectedTimeStr) : 'No time selected'}`;
 
@@ -1137,7 +1251,9 @@
 
             const rankName = rankNameInput ? rankNameInput.value.trim() : '';
             const contact = '';
-            const notes = notesInput ? notesInput.value.trim() : '';
+            const rawNotes = notesInput ? notesInput.value.trim() : '';
+            const tipDetails = getEstimatedTipDetails();
+            const notes = [rawNotes, tipDetails.addonsText ? `Add-ons: ${tipDetails.addonsText}` : ''].filter(Boolean).join(' • ');
 
             if (!selectedDateStr || !selectedTimeStr) return showStatusBanner('Please pick both a date on the calendar and a time slot first.', 'error');
             if (!rankName) return showStatusBanner('Please enter a nickname or callsign.', 'error');
@@ -1156,7 +1272,7 @@
                 contact,
                 notes,
                 cut_name: selectedCutObj.name,
-                price: selectedCutObj.price,
+                price: tipDetails.totalTip,
                 appt_date: selectedDateStr,
                 appt_time: selectedTimeStr,
                 status: 'upcoming'
@@ -1169,7 +1285,7 @@
                 contact,
                 notes,
                 cutName: selectedCutObj.name,
-                price: selectedCutObj.price,
+                price: tipDetails.totalTip,
                 date: selectedDateStr,
                 time: selectedTimeStr,
                 status: 'upcoming'
@@ -1208,7 +1324,7 @@
             document.getElementById('ticket-code').textContent = appt.code;
             document.getElementById('ticket-details').innerHTML = `
                 <div><strong class="text-white">Callsign:</strong> ${escapeHtml(appt.rankName)}</div>
-                <div><strong class="text-white">Service:</strong> ${escapeHtml(appt.cutName)} — $${Number(appt.price) || 0}</div>
+                <div><strong class="text-white">Service:</strong> ${escapeHtml(appt.cutName)} — Est. Donation: $${Number(appt.price) || 0}</div>
                 <div><strong class="text-white">When:</strong> ${escapeHtml(appt.date)} at ${formatMilitaryTime(appt.time)}</div>
                 ${appt.notes ? `<div><strong class="text-white">Notes:</strong> ${escapeHtml(appt.notes)}</div>` : ''}
             `;
