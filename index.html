@@ -755,16 +755,45 @@
                 const params = new URLSearchParams({
                     title: title || 'Barracks Cuts',
                     priority: priority || 'default',
-                    tags: tags || 'scissors'
+                    tags: tags || 'scissors',
+                    message: message || ''
                 });
-                const url = `https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?${params.toString()}`;
-                fetch(url, {
+                const publishUrl = `https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}/publish?${params.toString()}`;
+
+                // Primary: fetch POST with no-cors + keepalive
+                fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?title=${encodeURIComponent(title || 'Barracks Cuts')}&priority=${encodeURIComponent(priority || 'default')}&tags=${encodeURIComponent(tags || 'scissors')}`, {
                     method: 'POST',
                     mode: 'no-cors',
                     keepalive: true,
                     body: message || ''
-                }).catch(() => {});
+                }).catch(() => {
+                    // Fallback: lightweight image/beacon GET to /publish if POST is blocked
+                    const img = new Image();
+                    img.src = publishUrl;
+                });
             } catch (e) {}
+        }
+
+        function sendTestNtfyAlert() {
+            const testMsg = `Test at ${new Date().toLocaleTimeString()}`;
+            sendBarberNotification(
+                'Barracks Cuts Test Alert',
+                `${testMsg} — booking & cancel alerts are wired.`,
+                'default',
+                'bell'
+            );
+            // Also fire a direct /publish Image ping as a belt-and-suspenders check
+            try {
+                const params = new URLSearchParams({
+                    title: 'Barracks Cuts Test Alert',
+                    priority: 'default',
+                    tags: 'bell',
+                    message: `${testMsg} — direct publish ping.`
+                });
+                const beacon = new Image();
+                beacon.src = `https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}/publish?${params.toString()}`;
+            } catch (e) {}
+            showStatusBanner('Sent ntfy test ping (POST + publish fallback). Check your phone!', 'info');
         }
 
         function sendTestNtfyAlert() {
