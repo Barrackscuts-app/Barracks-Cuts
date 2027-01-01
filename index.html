@@ -1306,6 +1306,10 @@
             const notes = [rawNotes, tipDetails.addonsText ? `Add-ons: ${tipDetails.addonsText}` : ''].filter(Boolean).join(' • ');
 
             if (!selectedDateStr || !selectedTimeStr) return showStatusBanner('Please pick both a date on the calendar and a time slot first.', 'error');
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(selectedDateStr)) {
+                jumpToTodayClient();
+                return showStatusBanner('Calendar date reset to today. Pick a time slot and try again.', 'error');
+            }
             if (!rankName) return showStatusBanner('Please enter a nickname or callsign.', 'error');
             if (!rawNotes) {
                 if (notesInput) notesInput.focus();
