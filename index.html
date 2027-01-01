@@ -1327,6 +1327,12 @@
             }
 
             const code = `BC-${Math.floor(1000 + Math.random() * 9000)}`;
+            const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(normalizedDate) ? normalizedDate : null;
+            if (!safeDate) {
+                jumpToTodayClient();
+                return showStatusBanner('Please select a valid date from the calendar.', 'error');
+            }
+
             const payload = {
                 code,
                 rank_name: rankName,
@@ -1334,18 +1340,21 @@
                 notes,
                 cut_name: selectedCutObj.name,
                 price: tipDetails.totalTip,
-                appt_date: normalizedDate || null,
+                appt_date: safeDate,
                 appt_time: normalizedTime,
                 status: 'upcoming'
             };
 
-            let appt = { id: String(Date.now()), code, rankName, contact: '', notes, cutName: selectedCutObj.name, price: tipDetails.totalTip, date: normalizedDate, time: normalizedTime, status: 'upcoming' };
-
+            let appt = { id: String(Date.now()), code, rankName, contact: '', notes, cutName: selectedCutObj.name, price: tipDetails.totalTip, date: safeDate, time: normalizedTime, status: 'upcoming' };
             if (supabaseSyncEnabled && supabaseClient) {
                 try {
-                    const { data, error } = await supabaseClient.from('appointments').insert([payload]).select().single();
+                    const { data, error } = await supabaseClient
+                        .from('appointments')
+                        .insert([payload])
+                        .select()
+                        .single();
                     if (error) {
-                        if (error.code === '23505' || /duplicate key|unique constraint/i.test(error.message || '')) {
+                        if (error.code === '23505') {
                             selectedTimeStr = '';
                             await loadAppointmentsFromSupabase(false);
                             return showStatusBanner('That slot was just taken by someone else. Pick another open time.', 'error');
